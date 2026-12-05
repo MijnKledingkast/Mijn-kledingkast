@@ -930,8 +930,7 @@ function groupedPicker(clothes){return categoryOrder.map(cat=>({cat,xs:clothes.f
 function renderFavoriteEditor(){
  byId('v17EditHeading').textContent=favEditId?'Favoriet aanpassen':'Nieuwe favoriete combinatie';
  showPhotoPreview();const withPhoto=!!effectiveFavoritePhoto(),limit=withPhoto?7:8;
- const usedElsewhere=new Set(v7Favorites().filter(f=>String(f.id)!==String(favEditId)).map(f=>String(v20FavoritePhotoKey(f)||'')).filter(Boolean));
- const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>!usedElsewhere.has(String(id))&&photo&&photo.startsWith('data:image/'));
+ const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>photo&&photo.startsWith('data:image/'));
  byId('v18PhotoChoices').innerHTML=availablePhotos.length?availablePhotos.map(([id,photo])=>'<button type="button" class="v18-photo-tile v18-pick-photo '+(favSelectedPhotoId===id?'v18-selected':'')+'" data-v18choose="'+esc(id)+'" aria-label="'+(favSelectedPhotoId===id?'Gekozen':'Kies deze outfitfoto')+'"><img src="'+photo+'" alt="Outfitfoto">'+(favSelectedPhotoId===id?'<small>✓ Gekozen</small>':'')+'</button>').join(''):'<p class="v17-summary">Voeg eerst een outfitfoto toe in Mijn schatkamer.</p>';
  const chosen=favEditIds.map(id=>items.find(x=>String(x.id)===id)).filter(Boolean);
  byId('v17Chosen').innerHTML=chosen.map(x=>'<button type="button" class="v17-piece selected" data-v17remove="'+esc(String(x.id))+'" title="Haal dit kledingstuk uit de favoriet">'+(x.photo?'<img src="'+x.photo+'" alt="">':'')+'<small>− '+esc(x.name)+'</small></button>').join('')||'<p class="v17-summary">Nog geen kleding gekozen.</p>';
@@ -1060,15 +1059,26 @@ function galleryStatus(text,err=false){const status=byId('v18GalleryStatus');sta
 function v20CurrentSeason(){const month=new Date().getMonth()+1;return month>=3&&month<=8?'Lente/Zomer':'Herfst/Winter'}
 function v20FavoritePhotoKey(f){if(f.lookPhotoHidden)return null;return f.lookPhotoId&&v18LookCache.has(String(f.lookPhotoId))?String(f.lookPhotoId):(v18LookCache.has(String(f.id))?String(f.id):null)}
 function v20SeasonOfOutfit(id){
- const favorite=v7Favorites().find(f=>v20FavoritePhotoKey(f)===String(id));
- if(favorite){
-  const clothes=(favorite.ids||[]).map(id=>items.find(x=>String(x.id)===String(id))).filter(Boolean);
-  const normalize=x=>String(x?.season||'').trim().toLowerCase();
-  const warm=clothes.filter(x=>normalize(x)==='herfst/winter').length;
-  const light=clothes.filter(x=>normalize(x)==='lente/zomer').length;
-  if(warm>light)return 'Herfst/Winter';if(light>warm)return 'Lente/Zomer';
+ // Read a photo's own season first, without changing its stored image or favorite.
+ const meta=outfitSeasonMeta.get(String(id))||{};
+ const own=String(meta.season||meta.seizoen||'').trim().toLowerCase();
+ if(own==='lente/zomer'||own==='lente'||own==='zomer')return 'Lente/Zomer';
+ if(own==='herfst/winter'||own==='herfst'||own==='winter')return 'Herfst/Winter';
+ if(own==='hele jaar'||own==='heel jaar'||own==='alle seizoenen')return 'Hele jaar';
+ // If there is no explicit season, infer it from all favorites using the photo.
+ const favorites=v7Favorites().filter(f=>v20FavoritePhotoKey(f)===String(id));
+ let warm=0,light=0;
+ for(const favorite of favorites){
+  for(const itemId of favorite.ids||[]){
+   const garment=items.find(x=>String(x.id)===String(itemId));
+   const season=String(garment?.season||'').trim().toLowerCase();
+   if(season==='herfst/winter'||season==='herfst'||season==='winter')warm++;
+   if(season==='lente/zomer'||season==='lente'||season==='zomer')light++;
+  }
  }
- // An unlinked picture has no reliable season. Keep it visible rather than lose it.
+ if(warm>light)return 'Herfst/Winter';
+ if(light>warm)return 'Lente/Zomer';
+ // Older independent photos may have no season recorded; don't silently lose them.
  return 'Hele jaar';
 }
 function renderOutfitGallery(){
@@ -1165,5 +1175,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZE, 2026-12-05 -->
+</script><!-- Mijn Kledingkast: 16ZG, 2026-12-05 -->
 </body></html>
