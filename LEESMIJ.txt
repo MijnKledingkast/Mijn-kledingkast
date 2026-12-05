@@ -1,12 +1,14 @@
-Mijn Kledingkast - update 16ZA (5 december 2026)
+Mijn Kledingkast - versie 16ZB (5 december 2026)
 
-Extra correctie 16ZA:
-- Vakantievoorstellen negeren alle seizoensminimumaantallen. De gewone outfitvoorstellen houden hun seizoenseisen.
+Vakantievoorstellen: verbeterde afwisseling
+- De koffer bepaalt welke kleding kan worden voorgesteld, zonder seizoenseisen.
+- Voorrang voor andere jurken of combinaties van top en broek/rok; pas daarna afwisselen met schoenen, jasjes of tassen.
+- Bij voldoende basiscombinaties zes verschillende hoofdoutfits.
+- Maximaal twee vakantie-favorieten per reeks, ook als niet-ingepakte schoenen of accessoires ontbreken.
+- Bij Gedragen worden alleen daadwerkelijk ingepakte onderdelen geregistreerd.
+- Als de koffer weinig verschillende hoofdoutfits bevat, worden pas daarna dezelfde basiskledingstukken gecombineerd met andere details.
 
-Wijzigingen:
-- Per meteorologisch seizoen gelden minimumaantallen expliciet seizoensgebonden kledingstukken in outfitvoorstellen.
-- Foto's die aan een favoriet zijn gekoppeld, worden tijdelijk niet meer getoond in Mijn schatkamer > Outfitfoto's; na verwijderen van de favoriet worden ze weer zichtbaar.
-- Tijdens vakantie mogen favoriete combinaties ook zonder ingepakte schoenen en accessoires worden voorgesteld, zolang de overige kleding in de koffer zit. Alleen ingepakte onderdelen worden als gedragen opgeslagen.
-- De back-upknop probeert op iPhone het iOS-deelvenster te openen om in Bestanden op te slaan. Als dit niet mogelijk is, volgt een download.
+Overige functies en opslagstructuur blijven gelijk aan versie 16ZA.
+De update bevat geen persoonlijke kledingdata. Bewaar bestaande back-ups.
 
-Dit ZIP-bestand bevat uitsluitend de websitebestanden, geen persoonlijke kledinggegevens. Maak voor installatie een volledige back-up van de huidige app. Test het herstel en de nieuwe functies eerst op de afzonderlijke testwebsite. Verwijder je oude site, app of back-ups niet.
+Op de Mac/iPhone zijn nieuwe wijzigingen niet altijd meteen zichtbaar via een beginschermpictogram; test eerst via Safari.

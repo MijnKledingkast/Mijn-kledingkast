@@ -374,7 +374,7 @@ $('v11Holiday').onchange=e=>setHoliday(e.target.checked);$('v11HolidayTravel').o
 function suitcase(){let ids=[];try{ids=JSON.parse(localStorage.getItem(V8_TRAVEL_KEY)||'[]')}catch{};return new Set(ids.map(String))}
 function v13WashData(){try{return JSON.parse(localStorage.getItem('mijn-kledingkast-live-v13-wash')||'{}')}catch{return {}}}
 function v13LaundryExcluded(x){if(holiday)return false;const cat=displayCategory(x);if(!['Broeken','Blouses & tops'].includes(cat))return false;const until=v13WashData()[String(x.id)];return !!until && Date.now()<new Date(until+'T23:59:59').getTime()}
-function pool(){const ids=suitcase();return items.filter(x=>(holiday?ids.has(String(x.id)):fitAllowed(x))&&!v13LaundryExcluded(x)&&!v16Special(x))}
+function pool(){const ids=suitcase();return items.filter(x=>(holiday?ids.has(String(x.id)):fitAllowed(x))&&!v13LaundryExcluded(x)&&(holiday||!v16Special(x)))}
 function v16Special(x){return /pantoffel|regenlaars|regenjas/i.test([x.name,x.category,x.notes].join(' '))}
 function v16Season(){const m=new Date().getMonth()+1;return m>=3&&m<=8?'Lente/Zomer':'Herfst/Winter'}
 function eligible(x,season){return holiday||seasonOk(x,season)||((season==='Herfst/Winter')&&group(x)==='top'&&v10NeedsLayer(x))}
@@ -420,13 +420,89 @@ function v19SeasonRequirement(){const m=new Date().getMonth()+1;
 function v19SeasonEnough(look){const {tag,minimum}=v19SeasonRequirement();return look.filter(x=>v9Season(x.season)===tag).length>=minimum}
 
 function v16ValidLook(look,season,strict=true){
- if(!look||!fullBase(look)||look.some(v16Special))return false;
+ if(!look||!fullBase(look)||(!holiday&&look.some(v16Special)))return false;
  const gs=look.map(group);if(gs.includes('dress')&&gs.includes('top'))return false;
  if(look.filter(x=>group(x)==='layer').length>1)return false;
  if(look.some(x=>/blazer/i.test(x.name))&&look.some(x=>/vest|cardigan/i.test(x.name)))return false;
  return (holiday||v19SeasonEnough(look))&&(!strict||v16SeasonMatch(look,season));
 }
+// Vacation uses ONLY the suitcase. No season, temperature, occasion or laundry restrictions.
+// First choose different main outfits (dress or top + bottom), then vary the details.
+function v20HolidayGenerate(){
+ if(!db){$('todayResults').innerHTML='';return}
+ const available=items.filter(x=>suitcase().has(String(x.id)));
+ const byKind=kind=>available.filter(x=>group(x)===kind);
+ const dresses=byKind('dress'),tops=byKind('top'),bottoms=byKind('bottom');
+ const coreSets=[...dresses.map(x=>[x])];
+ for(const top of tops)for(const bottom of bottoms)coreSets.push([top,bottom]);
+ const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+ const coreKey=look=>signature(look.filter(x=>['dress','top','bottom'].includes(group(x))));
+ const usedFull=new Set(),usedCore=new Map(),usedPieces=new Map(),results=[];
+ const add=(look,label,favId)=>{
+  if(!v16ValidLook(look,'',false)||look.some(x=>!suitcase().has(String(x.id))))return false;
+  const sig=signature(look);if(usedFull.has(sig))return false;
+  usedFull.add(sig);const core=coreKey(look);usedCore.set(core,(usedCore.get(core)||0)+1);
+  for(const x of look)usedPieces.set(String(x.id),(usedPieces.get(String(x.id))||0)+1);
+  results.push({look,label,...(favId?{favId}:{})});return true;
+ };
+ // A favorite is eligible when all its principal garments are packed.
+ // Shoes and accessories are optional, but never displayed or counted as worn if absent.
+ const packedIds=new Set(available.map(x=>String(x.id)));
+ const holidayFavorites=v7Favorites().map(f=>{
+  const allIds=(f.ids||[]).map(String);
+  const principal=allIds.filter(id=>{const x=items.find(y=>String(y.id)===id);return x&&!['shoe','accessory'].includes(group(x))});
+  const look=allIds.filter(id=>packedIds.has(id)).map(id=>available.find(x=>String(x.id)===id)).filter(Boolean);
+  return {f,look,valid:principal.length>0&&principal.every(id=>packedIds.has(id))&&v16ValidLook(look,'',false)};
+ }).filter(o=>o.valid);
+ const chosenFavs=[];
+ for(const f of shuffle(holidayFavorites)){
+  if(chosenFavs.length>=2)break;
+  if(!chosenFavs.some(other=>coreKey(other.look)===coreKey(f.look)))chosenFavs.push(f);
+ }
+ for(const f of shuffle(holidayFavorites))if(chosenFavs.length<2&&!chosenFavs.includes(f))chosenFavs.push(f);
+ for(const f of chosenFavs)add(f.look,'♡ Favoriet',String(f.f.id));
+ // Build a range of main outfits. Distinct main outfits have priority over swapping bags/shoes.
+ const cores=shuffle(coreSets).filter(core=>v16ValidLook(core,'',false));
+ const extensions=shuffle([...byKind('layer'),...byKind('shoe'),...byKind('accessory')]);
+ function decorate(core){
+  const look=[...core],seenKinds=new Set(core.map(group));
+  let options=shuffle(extensions).sort((a,b)=>(usedPieces.get(String(a.id))||0)-(usedPieces.get(String(b.id))||0));
+  for(const x of options){
+   if(look.length>=4)break;
+   const kind=group(x);
+   if(seenKinds.has(kind)||look.some(y=>String(y.id)===String(x.id)))continue;
+   if(kind==='layer'&&look.some(y=>group(y)==='layer'))continue;
+   const proposal=[...look,x];if(!v16ValidLook(proposal,'',false))continue;
+   look.push(x);seenKinds.add(kind);
+  }
+  return look;
+ }
+ // Pass one: unused principal combinations. Pass two: reuse a core only if necessary.
+ for(let pass=0;pass<2&&results.length<6;pass++){
+  const options=shuffle(cores).sort((a,b)=>{
+   const ac=usedCore.get(coreKey(a))||0,bc=usedCore.get(coreKey(b))||0;
+   return ac-bc;
+  });
+  for(const core of options){
+   if(results.length>=6)break;
+   if(pass===0&&usedCore.has(coreKey(core)))continue;
+   let proposed=decorate(core);
+   if(!add(proposed,'Vakantie')){
+    // Try other details if an otherwise valid base already appeared.
+    for(let i=0;i<Math.min(25,extensions.length*3);i++){
+     const extras=shuffle(extensions);proposed=[...core];const kinds=new Set(core.map(group));
+     for(const x of extras){if(proposed.length>=4)break;const k=group(x);if(kinds.has(k))continue;
+      if(v16ValidLook([...proposed,x],'',false)){proposed.push(x);kinds.add(k)}}
+     if(add(proposed,'Vakantie'))break;
+    }
+   }
+  }
+ }
+ generated=results.slice(0,6);
+ $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<6?'<p class="v11-empty">Met deze koffer zijn momenteel '+generated.length+' verschillende complete outfits mogelijk. Voeg andere jurken, tops of broeken toe voor meer variatie.</p>':'');
+}
 function generate(){
+ if(holiday)return v20HolidayGenerate();
  if(!db){$('todayResults').innerHTML='<p class="v13-loading">Even je kledingkast laden…</p>';return}
  const available=pool(),season=holiday?'':v16Season(),target=6,seen=new Set(),results=[];
  const add=(look,label,strict=true)=>{if(!v16ValidLook(look,season,strict))return false;const sig=signature(look);if(seen.has(sig))return false;seen.add(sig);results.push({look,label});return true};
@@ -1050,5 +1126,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16Z, 2026-12-05 -->
+</script><!-- Mijn Kledingkast: 16ZB, 2026-12-05 -->
 </body></html>
