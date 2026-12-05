@@ -165,12 +165,10 @@ header{background:#ddc9b8;border-bottom-color:#b99e86}
 /* Updated outfitfoto gallery: no textual usage overlays, subtle translucent unused photos. */
 #v18PhotoGallery .v20-unused > img{opacity:.52;filter:saturate(.78) blur(.28px)}
 #v18PhotoGallery .v20-used > img{opacity:1;filter:none}
-#v18PhotoGallery .v20-season-choice{margin-top:5px;width:100%;font-size:11px;padding:5px 2px;background:#fff}
-#v20NewOutfitSeason{width:auto;max-width:180px;margin-left:8px;font-size:12px;padding:8px}
 #v17OutfitEditor .v17-actions[aria-label="Favoriet direct bevestigen"]{margin:8px 0 15px}
 </style></head><body><main class="wrap"><div id="reminderBanner" hidden role="status"></div><div class="global-actions"><button id="globalWash" class="btn" type="button">✓ Was gedaan</button><span id="storageStatus" role="status" aria-live="polite"></span></div><div class="tabs"><button class="btn active" id="tabWardrobe" type="button">Mijn schatkamer</button><button class="btn" id="tabPlanner" type="button" hidden>✦ Outfitplanner</button><button class="btn" id="tabToday" type="button">Dress to impress!</button><button class="btn" id="tabTravel" type="button">Vakantiekoffer</button><button class="btn" id="tabFavorites" type="button">♡ Favorieten</button><button class="btn" id="tabUnworn" type="button">Mijn weggooilijst</button><button class="btn" id="tabAgenda" type="button">Outfitagenda</button></div><section id="plannerPanel" class="panel-hidden"><div class="planner"><h2>Wat trek ik aan?</h2><p>Combineer je eigen kleding. Kies een gelegenheid, seizoen en weertype. Je kunt steeds een nieuw voorstel maken.</p><div class="planner-controls"><label>Gelegenheid<select id="planOcc"><option value="">Maakt niet uit</option><option>Kantoor formeel</option><option>Kantoor informeel</option><option>Thuis</option><option>Uitjes</option><option>Party</option><option>Vrije tijd</option></select></label><label>Weertype<select id="planWeather"><option value="luchtig">Mussen vallen van het dak</option><option value="koel">Lekker zomers</option><option value="aangenaam" selected>Jas aan, jas uit</option><option value="warm">Brrr, frisjes!</option><option value="extra">IJspegels aan je neus</option></select></label><label>Seizoen<select id="planSeason"><option value="">Elk seizoen</option><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Stijl<select id="planStyle"><option value="balanced">Verzorgd & veelzijdig</option><option value="dressy">Extra chic</option><option value="relaxed">Ontspannen</option></select></label></div><button class="btn primary wide" id="makeLook" type="button">✦ Stel mijn outfit samen</button><div id="lookResult" aria-live="polite"><p>Maak je eerste combinatie met de kleding die al in je kast staat.</p></div></div></section>
 <section id="todayPanel" class="panel-hidden v6-panel"><h2>Dress to impress!</h2><p></p><div id="todayResults" class="v11-outfits" aria-live="polite"></div><div class="v6-controls" hidden><label>Gelegenheid<select id="todayOcc"><option value="">Maakt niet uit</option><option value="Kantoor formeel">Chic de la chic</option><option value="Kantoor informeel">Werk aan de winkel</option><option value="Thuis">Lekker thuis</option><option value="Vrije tijd">De hort op</option><option value="Uitjes">Een avondje uit</option><option value="Party">Tijd om te schitteren</option></select></label><label>Seizoen<select id="todaySeason"><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Temperatuur<select id="todayTemp"><option value="normal">Normaal voor het seizoen</option><option value="warmer">Warmer weer – luchtiger</option><option value="kouder">Kouder weer – warmer aankleden</option></select></label></div><input id="todayWeather" type="hidden" value="aangenaam"><select id="todayStyle" hidden><option value="balanced">Verzorgd</option></select><button id="surpriseGenerate" hidden>Verras me</button><button class="btn primary wide" id="todayGenerate" type="button">↻ Alternatieven</button><label class="v11-holiday"><input type="checkbox" id="v11Holiday"> Ik ben op vakantie – gebruik alleen mijn vakantiekoffer</label></section>
-<section id="travelPanel" class="panel-hidden v6-panel"><h2>Klaar voor vertrek! ✈️</h2><div class="v6-controls" hidden><label>Bestemming<input id="travelPlace" placeholder="Bijvoorbeeld Argentinië"></label><label>Aantal dagen<input id="travelDays" type="number" min="1" max="60" value="7"></label><label>Klimaat<select id="travelClimate"><option value="warm">Brrr, frisjes!</option><option value="mild" selected>Gemengd / zacht</option><option value="cold">Koud</option></select></label><label>Wassen tijdens vakantie<select id="travelWash"><option value="no">Niet wassen</option><option value="yes">Wel wassen</option></select></label><label>Reissoort<select id="travelType"><option value="leisure">Vakantie</option><option value="business">Zakelijk</option><option value="mixed">Afwisselend</option></select></label></div><label>Maximum kledinggewicht (kg)<input id="travelMax" type="number" min="0.5" step="0.5" value="15"></label><button class="btn primary" id="travelGenerate">Bekijk mijn koffer</button><input type="checkbox" id="v11HolidayTravel" hidden aria-hidden="true"><div id="travelResults" class="v6-results"></div></section>
+<section id="travelPanel" class="panel-hidden v6-panel"><h2>Klaar voor vertrek! ✈️</h2><div class="v6-controls" hidden><label>Bestemming<input id="travelPlace" placeholder="Bijvoorbeeld Argentinië"></label><label>Aantal dagen<input id="travelDays" type="number" min="1" max="60" value="7"></label><label>Klimaat<select id="travelClimate"><option value="warm">Brrr, frisjes!</option><option value="mild" selected>Gemengd / zacht</option><option value="cold">Koud</option></select></label><label>Wassen tijdens vakantie<select id="travelWash"><option value="no">Niet wassen</option><option value="yes">Wel wassen</option></select></label><label>Reissoort<select id="travelType"><option value="leisure">Vakantie</option><option value="business">Zakelijk</option><option value="mixed">Afwisselend</option></select></label></div><label>Maximum kledinggewicht (kg)<input id="travelMax" type="number" min="0.5" step="0.5" value="15"></label><button class="btn primary" id="travelGenerate">Bekijk mijn koffer</button><button class="btn primary" type="button" id="showPackedOutfits">✦ Toon outfits uit mijn koffer</button><input type="checkbox" id="v11HolidayTravel" hidden aria-hidden="true"><div id="travelResults" class="v6-results"></div></section>
 <section id="looksPanel" class="panel-hidden v6-panel"><h2>Mijn schatkamer · Outfitfoto’s</h2><label>Foto maken of kiezen<input id="v16LookFile" type="file" accept="image/*"></label><img id="v16LookPreview" alt="Voorbeeld van je complete look" hidden><label>Kies de bijbehorende favoriet<select id="v16LookFavorite"><option value="">Kies een favoriet…</option></select></label><div id="v16LookTrim" hidden></div><button class="btn primary wide" type="button" id="v16LookSave">Bewaar mijn look</button><h3>Mijn outfitfoto’s</h3><div id="v16LookGallery"></div><div id="v16OutfitEditor" class="v8-compose" hidden></div></section><section id="favoritesPanel" class="panel-hidden v6-panel"><h2>Mijn toppers</h2><div class="v8-compose"><label hidden>Naam van je combinatie<input id="v8FavName" placeholder="Bijvoorbeeld: Mijn favoriete kantoorlook" maxlength="90"></label><p id="v8SelectedCount" class="v6-note">0 van maximaal 8 kledingstukken gekozen</p><div id="v8Selected" class="v6-cards"></div><label>Zoek een kledingstuk<input id="v8FavSearch" placeholder="Zoek op naam of categorie"></label><div id="v8Picker" class="v8-picker"></div><button type="button" class="btn primary wide" id="v8SaveFavorite">♡ Bewaar mijn combinatie</button></div><h3>Mijn bewaarde combinaties</h3><div id="favoritesResults"></div></section><section id="unwornPanel" class="panel-hidden v6-panel"><h2>Tijd om los te laten!</h2><p>Nieuwe kleding blijft hier staan tot je die draagt. Daarna verschijnt kleding opnieuw na 365 dagen zonder dragen.</p><div id="unwornResults"></div></section><section id="agendaPanel" class="panel-hidden v6-panel"><h2>Zo zag ik eruit!</h2><div class="v6-controls" hidden><label>Datum<input id="agendaDate" type="date"></label><label>Gelegenheid<select id="agendaOcc"><option value="">Geen specifieke gelegenheid</option><option>Kantoor formeel</option><option>Kantoor informeel</option><option>Thuis</option><option>Uitjes</option><option>Party</option><option>Vrije tijd</option></select></label></div><label class="v6-muted" hidden>Notitie<input id="agendaNote" placeholder="Bijvoorbeeld: klantafspraak"></label><div class="v6-actions" hidden><button class="btn primary" id="agendaSuggest">Stel outfit voor</button><button class="btn" id="agendaSave">Bewaar gekozen outfit</button></div><div id="agendaPreview" class="v6-results"></div><h3>Mijn gedragen outfits</h3><div id="agendaEntries"></div><div class="v6-actions" hidden><button class="btn" id="v6Export">↓ Extra back-up (agenda)</button><button class="btn" id="v6Import">↑ Extra back-up herstellen</button><input id="v6ImportFile" type="file" accept=".json,application/json" hidden></div></section>
 <section id="wardrobePanel"><section id="v17OutfitEditor" hidden aria-label="Outfitfoto's en favorieten bewerken">
 <div class="v17-toolbar"><h2>Mijn schatkamer · Outfitfoto's</h2><button class="btn" id="v17BackFavorites" type="button">Terug naar favorieten</button></div>
@@ -1056,42 +1054,33 @@ byId('wardrobeLooksOpen').onclick=()=>{
  byId('v18OutfitCategory').scrollIntoView({block:'start',behavior:'smooth'});
 };
 function galleryStatus(text,err=false){const status=byId('v18GalleryStatus');status.textContent=text;status.style.color=err?'#a53c36':'#68584e'}
+// Calendar-driven season, shared logically with the normal outfit suggestions.
+// This helper is local to this module, preventing the cross-script ReferenceError.
+function v20CurrentSeason(){const month=new Date().getMonth()+1;return month>=3&&month<=8?'Lente/Zomer':'Herfst/Winter'}
 function v20SeasonOfOutfit(id){
- const record=outfitSeasonMeta.get(String(id));
- if(record&&['Lente/Zomer','Herfst/Winter','Hele jaar'].includes(record.season))return record.season;
  const favorite=v7Favorites().find(f=>String(Object.prototype.hasOwnProperty.call(f,'lookPhotoId')?f.lookPhotoId:(v18LookCache.has(String(f.id))?f.id:''))===String(id));
  if(favorite){
   const clothes=(favorite.ids||[]).map(id=>items.find(x=>String(x.id)===String(id))).filter(Boolean);
-  const warm=clothes.filter(x=>v9Season(x.season)==='Herfst/Winter').length;
-  const light=clothes.filter(x=>v9Season(x.season)==='Lente/Zomer').length;
+  const normalize=x=>String(x?.season||'').trim().toLowerCase();
+  const warm=clothes.filter(x=>normalize(x)==='herfst/winter').length;
+  const light=clothes.filter(x=>normalize(x)==='lente/zomer').length;
   if(warm>light)return 'Herfst/Winter';if(light>warm)return 'Lente/Zomer';
  }
- return 'Hele jaar'; // Older, unclassified photos remain available until categorized.
+ // An unlinked picture has no reliable season. Keep it visible rather than lose it.
+ return 'Hele jaar';
 }
 function renderOutfitGallery(){
  const inUse=new Set(v7Favorites().map(f=>String(Object.prototype.hasOwnProperty.call(f,'lookPhotoId')?f.lookPhotoId:(v18LookCache.has(String(f.id))?f.id:''))).filter(id=>id&&id!=='null'));
- const currentSeason=v19SeasonRequirement().tag;
+ const currentSeason=v20CurrentSeason();
  const all=[...v18LookCache.entries()].filter(([id,photo])=>typeof photo==='string'&&photo.startsWith('data:image/')&&(['Hele jaar',currentSeason].includes(v20SeasonOfOutfit(id))));
  byId('v18PhotoCount').textContent=String(all.length);
  byId('v18PhotoGallery').innerHTML=all.length?all.map(([id,photo])=>{
-  const used=inUse.has(String(id));const season=v20SeasonOfOutfit(id);
-  return '<article class="v18-photo-tile '+(used?'v20-used':'v20-unused')+'"><img src="'+photo+'" alt="Complete outfit"><div class="v18-photo-actions"><button type="button" class="btn" data-v18replace="'+esc(id)+'">Vervang</button><button type="button" class="btn" data-v18delete="'+esc(id)+'">Verwijder</button></div><select class="v20-season-choice" data-v20season="'+esc(id)+'" aria-label="Seizoen van deze outfitfoto">'+['Hele jaar','Lente/Zomer','Herfst/Winter'].map(v=>'<option value="'+v+'"'+(v===season?' selected':'')+'>'+v+'</option>').join('')+'</select></article>';
+  const used=inUse.has(String(id));
+  return '<article class="v18-photo-tile '+(used?'v20-used':'v20-unused')+'"><img src="'+photo+'" alt="Complete outfit"><div class="v18-photo-actions"><button type="button" class="btn" data-v18replace="'+esc(id)+'">Vervang</button><button type="button" class="btn" data-v18delete="'+esc(id)+'">Verwijder</button></div></article>';
  }).join(''):'<p class="v17-summary">Geen outfitfoto’s voor dit seizoen.</p>';
  byId('v18OutfitCategory').hidden=!!categoryChoice.value&&categoryChoice.value!=="Outfitfoto's";
 }
-const outfitSeasonSelect=document.createElement('select');
-outfitSeasonSelect.id='v20NewOutfitSeason';outfitSeasonSelect.setAttribute('aria-label','Seizoen van nieuwe outfitfoto');
-outfitSeasonSelect.innerHTML='<option value="Hele jaar">Hele jaar</option><option value="Lente/Zomer">Lente/Zomer</option><option value="Herfst/Winter">Herfst/Winter</option>';
-byId('v18AddPhoto').insertAdjacentElement('afterend',outfitSeasonSelect);
 byId('v18AddPhoto').onclick=()=>{galleryReplaceId=null;byId('v18GalleryInput').value='';byId('v18GalleryInput').click()};
-byId('v18PhotoGallery').addEventListener('change',async e=>{
- const select=e.target.closest('[data-v20season]');if(!select)return;
- const id=select.dataset.v20season,existing=outfitSeasonMeta.get(id);
- try{await ensureDBReady();const record=existing||(await lookRecords()).find(x=>String(x.id)===id);if(!record)throw Error('Outfitfoto niet gevonden.');
-  await transactionWriteMany('looks',[{...record,season:select.value}]);
-  outfitSeasonMeta.set(id,{...record,season:select.value});renderOutfitGallery();
- }catch(err){galleryStatus('Seizoen opslaan mislukt: '+err.message,true)}
-});
 byId('v18PhotoGallery').onclick=async e=>{
  const replace=e.target.closest('[data-v18replace]'),remove=e.target.closest('[data-v18delete]');
  if(replace){galleryReplaceId=replace.dataset.v18replace;byId('v18GalleryInput').value='';byId('v18GalleryInput').click();return}
@@ -1112,7 +1101,7 @@ byId('v18GalleryInput').onchange=async e=>{
  const id=galleryReplaceId||('outfitfoto-'+Date.now()+'-'+Math.random().toString(36).slice(2));
  galleryStatus('Outfitfoto opslaan…');byId('v18AddPhoto').disabled=true;
  try{await ensureDBReady();const img=await v17EncodePhoto(file);
-  await transactionWriteMany('looks',[{...(outfitSeasonMeta.get(id)||{}),id,photo:img,type:'outfitfoto',season:galleryReplaceId?(outfitSeasonMeta.get(id)?.season||'Hele jaar'):outfitSeasonSelect.value,updated:day()}]);
+  await transactionWriteMany('looks',[{...(outfitSeasonMeta.get(id)||{}),id,photo:img,type:'outfitfoto',updated:day()}]);
   const stored=(await lookRecords()).find(p=>String(p.id)===id);
   if(!stored||stored.photo!==img)throw Error('De foto is niet teruggevonden.');
   await window.__mkRefreshLookCache();renderOutfitGallery();galleryStatus('Outfitfoto opgeslagen.');
@@ -1126,6 +1115,14 @@ window.__mkRefreshLookCache=async()=>{await originalCacheRefresh();const all=awa
 const originalRestore=byId('importFile').onchange;
 byId('importFile').onchange=async event=>{await originalRestore(event);await window.__mkRefreshLookCache()};
 initDB().then(async()=>{await window.__mkRefreshLookCache();renderOutfitGallery()}).catch(error=>galleryStatus('Outfitfoto’s laden mislukt: '+error.message,true));
+// Enter suitcase mode and immediately show suggested outfits based on packed items.
+byId('showPackedOutfits').addEventListener('click',()=>{
+ const holidayToggle=byId('v11Holiday');
+ if(!holidayToggle.checked){holidayToggle.checked=true;holidayToggle.dispatchEvent(new Event('change',{bubbles:true}));}
+ showTab('today');
+ // The existing generator excludes everything not in the suitcase in holiday mode.
+ if(typeof window.__mkGenerateLooks==='function')window.__mkGenerateLooks();
+});
 // Flight clothes selector is moved before the luggage contents so it is immediately visible.
 function repositionFlight(){const panel=byId('travelResults');
  const title=[...panel.querySelectorAll('h3')].find(h=>h.textContent.trim()==='Wat trek ik aan tijdens de reis?');
@@ -1166,5 +1163,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZB, 2026-12-05 -->
+</script><!-- Mijn Kledingkast: 16ZE, 2026-12-05 -->
 </body></html>
