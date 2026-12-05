@@ -1081,10 +1081,28 @@ function v20SeasonOfOutfit(id){
  // Older independent photos may have no season recorded; don't silently lose them.
  return 'Hele jaar';
 }
+// Vakantiemodus toont alleen outfitfoto's waarvan alle basis-kleding in de koffer zit.
+// Schoenen, tassen en sieraden/accessoires hoeven niet ingepakt te zijn.
+function v21HolidayPhotoAllowed(photoId,packed){
+ const associated=v7Favorites().filter(f=>v20FavoritePhotoKey(f)===String(photoId));
+ return associated.some(f=>{
+  const essential=(f.ids||[]).map(id=>items.find(x=>String(x.id)===String(id)));
+  // Een onvindbaar kledingstuk mag een foto niet per ongeluk toelaten.
+  if(essential.some(x=>!x))return false;
+  const clothes=essential.filter(x=>{
+   const category=displayCategory(x);
+   return !['Schoenen','Sieraden & accessoires','Tassen'].includes(category)&&!/\b(hoed|pet|sjaal|shawl|riem|ceintuur|zonnebril|bril|handschoen|haarband|broche|speld|horloge|armband|oorbel|ketting|ring|tas|handtas|clutch)\b/i.test(x.name||'');
+  });
+  return clothes.length>0&&clothes.every(x=>packed.has(String(x.id)));
+ });
+}
 function renderOutfitGallery(){
  const inUse=new Set(v7Favorites().map(v20FavoritePhotoKey).filter(Boolean));
  const currentSeason=v20CurrentSeason();
- const all=[...v18LookCache.entries()].filter(([id,photo])=>typeof photo==='string'&&photo.startsWith('data:image/')&&(['Hele jaar',currentSeason].includes(v20SeasonOfOutfit(id))));
+ const isHoliday=byId('v11Holiday').checked;
+ let packed=new Set();
+ if(isHoliday){try{const arr=JSON.parse(localStorage.getItem('mijn-kledingkast-live-v8-travel')||'[]');if(Array.isArray(arr))packed=new Set(arr.map(String))}catch{}}
+ const all=[...v18LookCache.entries()].filter(([id,photo])=>typeof photo==='string'&&photo.startsWith('data:image/')&&(isHoliday?v21HolidayPhotoAllowed(id,packed):['Hele jaar',currentSeason].includes(v20SeasonOfOutfit(id))));
  byId('v18PhotoCount').textContent=String(all.length);
  byId('v18PhotoGallery').innerHTML=all.length?all.map(([id,photo])=>{
   const used=inUse.has(String(id));
@@ -1127,6 +1145,19 @@ window.__mkRefreshLookCache=async()=>{await originalCacheRefresh();const all=awa
 const originalRestore=byId('importFile').onchange;
 byId('importFile').onchange=async event=>{await originalRestore(event);await window.__mkRefreshLookCache()};
 initDB().then(async()=>{await window.__mkRefreshLookCache();renderOutfitGallery()}).catch(error=>galleryStatus('Outfitfoto’s laden mislukt: '+error.message,true));
+// Houd galerij meteen gelijk met aan/uitzetten van vakantiemodus en wijzigingen in de koffer.
+byId('v11Holiday').addEventListener('change',renderOutfitGallery);
+byId('v11HolidayTravel').addEventListener('change',renderOutfitGallery);
+// De kofferknoppen vernieuwen het paneel tijdens een klik.
+// Capture + microtask ververst ook als het aangeklikte element wordt verwijderd.
+byId('travelResults').addEventListener('click',event=>{
+ if(event.target.closest('[data-v13-toggle],[data-v13-remove],[data-v7travelremove],#v7TravelAddButton'))queueMicrotask(renderOutfitGallery);
+},true);
+// Ook bij teruggaan naar de kledingkast wordt de actuele koffer getoond.
+byId('tabWardrobe').addEventListener('click',renderOutfitGallery);
+const navWardrobe=document.querySelector('[data-v13nav="wardrobe"]');
+if(navWardrobe)navWardrobe.addEventListener('click',renderOutfitGallery);
+
 // Enter suitcase mode and immediately show suggested outfits based on packed items.
 byId('showPackedOutfits').addEventListener('click',()=>{
  const holidayToggle=byId('v11Holiday');
