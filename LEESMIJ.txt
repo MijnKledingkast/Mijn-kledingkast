@@ -1,1 +1,9 @@
-Mijn Kledingkast: outfitfoto’s als eigen categorie. Foto’s toevoegen in Mijn schatkamer; kies opgeslagen foto’s bij favorieten. Maak vóór uploaden een volledige back-up. De persoonlijke foto’s en kledinggegevens worden niet meegeleverd.
+Mijn Kledingkast - update 16Z (5 december 2026)
+
+Wijzigingen:
+- Per meteorologisch seizoen gelden minimumaantallen expliciet seizoensgebonden kledingstukken in outfitvoorstellen.
+- Foto's die aan een favoriet zijn gekoppeld, worden tijdelijk niet meer getoond in Mijn schatkamer > Outfitfoto's; na verwijderen van de favoriet worden ze weer zichtbaar.
+- Tijdens vakantie mogen favoriete combinaties ook zonder ingepakte schoenen en accessoires worden voorgesteld, zolang de overige kleding in de koffer zit. Alleen ingepakte onderdelen worden als gedragen opgeslagen.
+- De back-upknop probeert op iPhone het iOS-deelvenster te openen om in Bestanden op te slaan. Als dit niet mogelijk is, volgt een download.
+
+Dit ZIP-bestand bevat uitsluitend de websitebestanden, geen persoonlijke kledinggegevens. Maak voor installatie een volledige back-up van de huidige app. Test het herstel en de nieuwe functies eerst op de afzonderlijke testwebsite. Verwijder je oude site, app of back-ups niet.

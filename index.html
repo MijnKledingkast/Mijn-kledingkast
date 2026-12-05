@@ -410,23 +410,40 @@ function v16FavRotation(favs,count){
  localStorage.setItem(V16_ROTATION,JSON.stringify([...new Set(history)]));return selected;
 }
 function v16SeasonMatch(look,season){return !season||look.filter(x=>['dress','top','bottom'].includes(group(x))).every(x=>eligible(x,season))}
+// Meteorological seasons and explicit seasonal garment quotas.
+function v19SeasonRequirement(){const m=new Date().getMonth()+1;
+ if(m===12||m<=2)return {tag:'Herfst/Winter',minimum:2};
+ if(m<=5)return {tag:'Lente/Zomer',minimum:1};
+ if(m<=8)return {tag:'Lente/Zomer',minimum:2};
+ return {tag:'Herfst/Winter',minimum:1};
+}
+function v19SeasonEnough(look){const {tag,minimum}=v19SeasonRequirement();return look.filter(x=>v9Season(x.season)===tag).length>=minimum}
+
 function v16ValidLook(look,season,strict=true){
  if(!look||!fullBase(look)||look.some(v16Special))return false;
  const gs=look.map(group);if(gs.includes('dress')&&gs.includes('top'))return false;
  if(look.filter(x=>group(x)==='layer').length>1)return false;
  if(look.some(x=>/blazer/i.test(x.name))&&look.some(x=>/vest|cardigan/i.test(x.name)))return false;
- return !strict||v16SeasonMatch(look,season);
+ return v19SeasonEnough(look)&&(!strict||v16SeasonMatch(look,season));
 }
 function generate(){
  if(!db){$('todayResults').innerHTML='<p class="v13-loading">Even je kledingkast laden…</p>';return}
  const available=pool(),season=holiday?'':v16Season(),target=6,seen=new Set(),results=[];
  const add=(look,label,strict=true)=>{if(!v16ValidLook(look,season,strict))return false;const sig=signature(look);if(seen.has(sig))return false;seen.add(sig);results.push({look,label});return true};
- const candidates=v7Favorites().map(f=>({f,look:(f.ids||[]).map(id=>available.find(x=>String(x.id)===String(id))).filter(Boolean)})).filter(o=>o.look.length===o.f.ids.length&&v16ValidLook(o.look,season,false));
+ const candidates=v7Favorites().map(f=>{
+  const suitcaseIds=suitcase();
+  // Shoes and accessories absent from luggage are optional for holiday favorites.
+  const ids=(f.ids||[]).map(String);
+  const requiredIds=holiday?ids.filter(id=>{const x=items.find(y=>String(y.id)===id);return !x||!['shoe','accessory'].includes(group(x))}):ids;
+  const requiredPresent=requiredIds.every(id=>available.some(x=>String(x.id)===id));
+  const look=ids.map(id=>available.find(x=>String(x.id)===id)).filter(Boolean);
+  return {f,look,requiredPresent};
+ }).filter(o=>o.requiredPresent&&v16ValidLook(o.look,season,false));
  const seasonal=candidates.filter(o=>v16SeasonMatch(o.look,season));
  const favCount=holiday?2:3;
  const favPool=[...seasonal,...candidates.filter(o=>!seasonal.includes(o))];
  const chosen=v16FavRotation(seasonal.length>=favCount?seasonal:favPool,favCount);
- for(const o of chosen)add(o.look,'♡ Favoriet',false);
+ for(const o of chosen){if(add(o.look,'♡ Favoriet',false))results[results.length-1].favId=String(o.f.id)}
  const categories=holiday?['Vakantie','Vakantie','Vakantie','Vakantie']:['Chic de la chic','Voor kantoor','Comfi'];
  const used=()=>new Set(results.flatMap(r=>r.look.map(x=>String(x.id))));
  for(const label of categories){let best=null,bestScore=-1e8;
@@ -453,7 +470,7 @@ function generate(){
 $('todayGenerate').textContent='↻ Alternatieven';$('todayGenerate').onclick=generate;
 $('todayOcc').onchange=generate;$('todaySeason').onchange=generate;$('todayTemp').onchange=generate;
 $('tabToday').addEventListener('click',()=>{if(!generated.length)generate()});
-$('todayResults').addEventListener('click',e=>{const button=e.target.closest('[data-v11pick]');if(!button)return;const r=generated[Number(button.dataset.v11pick)];if(!r)return;const date=v6Date(),ids=r.look.map(x=>x.id);let agenda=v6AgendaRead();const prior=agenda.find(x=>x.date===date&&x.v11Selected);if(prior&&prior.ids.map(String).sort().join("|")===ids.map(String).sort().join("|"))return;
+$('todayResults').addEventListener('click',e=>{const button=e.target.closest('[data-v11pick]');if(!button)return;const r=generated[Number(button.dataset.v11pick)];if(!r)return;const date=v6Date(),ids=r.look.filter(x=>!holiday||suitcase().has(String(x.id))).map(x=>x.id);let agenda=v6AgendaRead();const prior=agenda.find(x=>x.date===date&&x.v11Selected);if(prior&&prior.ids.map(String).sort().join("|")===ids.map(String).sort().join("|"))return;
 if(prior&&!confirm('Je hebt voor vandaag al een outfit gekozen. Wil je die vervangen?'))return;
 if(prior)agenda=agenda.filter(x=>x.uid!==prior.uid);
 agenda.push({uid:'v11-'+date,date,occ:$('todayOcc').value,note:'',ids,v11Selected:true});if(!v6AgendaWrite(agenda))return;
@@ -522,7 +539,7 @@ for(const id of ['v11Holiday','v11HolidayTravel'])$(id).addEventListener('change
 $('favoritesResults').addEventListener('click',e=>{
  const b=e.target.closest('[data-v14wear]');if(!b)return;
  const f=v7Favorites().find(x=>String(x.id)===b.dataset.v14wear);if(!f)return;
- const ids=(f.ids||[]).map(String),clothes=ids.map(id=>items.find(x=>String(x.id)===id));
+ const ids=(f.ids||[]).map(String).filter(id=>!holiday||suitcase().has(id)),clothes=ids.map(id=>items.find(x=>String(x.id)===id));
  if(!ids.length||clothes.some(x=>!x)){alert('Dit setje bevat kleding die niet meer in je kledingkast staat.');return}
  const date=v6Date();
  let agenda=v6AgendaRead(),prior=agenda.find(a=>a.date===date&&a.v11Selected);
@@ -616,7 +633,7 @@ function v16LooksPut(x){return new Promise((resolve,reject)=>{const q=v16LooksSt
 function v16LooksDelete(id){return new Promise((resolve,reject)=>{const q=v16LooksStore('readwrite').delete(String(id));q.onsuccess=()=>resolve();q.onerror=()=>reject(q.error)})}
 function v16LookKey(f){return Object.prototype.hasOwnProperty.call(f,'lookPhotoId')?(f.lookPhotoId?String(f.lookPhotoId):null):String(f.id)}
 function v16LookImage(f){const key=v16LookKey(f),data=key?v16LookCache.get(key):null;return data?'<img class="v16-complete-photo" src="'+data+'" alt="Complete outfit">':''}
-function v16ProposalPhotos(r){const fav=v7Favorites().find(f=>signature((f.ids||[]).map(id=>({id})))===signature(r.look));return '<div class="v11-photos">'+(fav?v16LookImage(fav):'')+r.look.slice(0,fav&&!!v16LookCache.get(v16LookKey(fav))?7:8).map(photo).join('')+'</div>'}
+function v16ProposalPhotos(r){const fav=r.favId?v7Favorites().find(f=>String(f.id)===String(r.favId)):v7Favorites().find(f=>signature((f.ids||[]).map(id=>({id})))===signature(r.look));return '<div class="v11-photos">'+(fav?v16LookImage(fav):'')+r.look.slice(0,fav&&!!v16LookCache.get(v16LookKey(fav))?7:8).map(photo).join('')+'</div>'}
 function v16FavoriteMarkup(f){const imgs=(f.ids||[]).map(id=>items.find(x=>String(x.id)===String(id))).filter(Boolean);return '<div class="v11-fav"><div class="v11-four">'+v16LookImage(f)+imgs.slice(0,!!v16LookCache.get(v16LookKey(f))?7:8).map(photo).join('')+'</div><div class="v15-fav-actions">'+(imgs.length?'<button type="button" class="v15-wear-tick" data-v14wear="'+esc(f.id)+'">✓ Gedragen</button>':'')+'<button type="button" class="v16-icon" data-v7favdel="'+esc(f.id)+'" title="Favoriet verwijderen">🗑</button></div></div>'}
 v7RenderFavorites=function(){const favs=v7Favorites();$('favoritesResults').innerHTML=favs.length?favs.map(v16FavoriteMarkup).join(''):'<p>Nog geen favorieten opgeslagen.</p>'};
 async function v16RefreshLookCache(){if(!db)return;try{const all=await v16LooksAll();v16LookCache=new Map(all.map(x=>[String(x.id),x.photo]));v7RenderFavorites();if(generated.length) {const cards=$('todayResults').querySelectorAll('[data-v11pick]');cards.forEach((card,i)=>{const photos=card.querySelector('.v11-photos');if(photos&&generated[i])photos.outerHTML=v16ProposalPhotos(generated[i])})}}catch(err){console.error('Foto’s laden mislukt',err)}}
@@ -679,7 +696,13 @@ byId('export').onclick=async()=>{
   const stored={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('mijn-kledingkast-live-'))stored[k]=localStorage.getItem(k)}
   const looks=await lookRecords();
   const obj={format:'mijn-kledingkast',version:16,exported:new Date().toISOString(),items,stored,looks,extras:v7Read(),agenda:v6AgendaRead(),travelIds:JSON.parse(localStorage.getItem('mijn-kledingkast-live-v8-travel')||'[]'),travelSettings:Object.fromEntries(['travelPlace','travelDays','travelClimate','travelWash','travelType','travelMax'].map(k=>[k,byId(k)?.value||'']))};
-  v6Download('Mijn_Kledingkast_Backup.json',JSON.stringify(obj),'application/json');note('Back-up gemaakt: '+items.length+' kledingstukken.');
+  const content=JSON.stringify(obj);
+  const backupFile=new File([content],'Mijn_Kledingkast_Backup.json',{type:'application/json'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[backupFile]}))){
+   try{await navigator.share({files:[backupFile],title:'Bewaar je kledingkast-back-up'});note('Back-up aangeboden om op te slaan.');}
+   catch(err){if(err.name==='AbortError'){note('Bewaren geannuleerd.');return}v6Download('Mijn_Kledingkast_Backup.json',content,'application/octet-stream');note('Back-up gedownload: '+items.length+' kledingstukken.')}
+  }else{v6Download('Mijn_Kledingkast_Backup.json',content,'application/octet-stream');note('Back-up gedownload: '+items.length+' kledingstukken.')}
+
  }catch(e){alert('Back-up mislukt: '+e.message);note('Back-up mislukt',true)}
 };
 byId('importFile').onchange=async e=>{
@@ -823,7 +846,8 @@ function groupedPicker(clothes){return categoryOrder.map(cat=>({cat,xs:clothes.f
 function renderFavoriteEditor(){
  byId('v17EditHeading').textContent=favEditId?'Favoriet aanpassen':'Nieuwe favoriete combinatie';
  showPhotoPreview();const withPhoto=!!effectiveFavoritePhoto(),limit=withPhoto?7:8;
- const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>photo&&photo.startsWith('data:image/'));
+ const usedElsewhere=new Set(v7Favorites().filter(f=>String(f.id)!==String(favEditId)).map(f=>String(Object.prototype.hasOwnProperty.call(f,'lookPhotoId')?f.lookPhotoId:(v18LookCache.has(String(f.id))?f.id:''))).filter(id=>id&&id!=='null'));
+ const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>!usedElsewhere.has(String(id))&&photo&&photo.startsWith('data:image/'));
  byId('v18PhotoChoices').innerHTML=availablePhotos.length?availablePhotos.map(([id,photo])=>'<button type="button" class="v18-photo-tile v18-pick-photo '+(favSelectedPhotoId===id?'v18-selected':'')+'" data-v18choose="'+esc(id)+'" aria-label="'+(favSelectedPhotoId===id?'Gekozen':'Kies deze outfitfoto')+'"><img src="'+photo+'" alt="Outfitfoto">'+(favSelectedPhotoId===id?'<small>✓ Gekozen</small>':'')+'</button>').join(''):'<p class="v17-summary">Voeg eerst een outfitfoto toe in Mijn schatkamer.</p>';
  const chosen=favEditIds.map(id=>items.find(x=>String(x.id)===id)).filter(Boolean);
  byId('v17Chosen').innerHTML=chosen.map(x=>'<button type="button" class="v17-piece selected" data-v17remove="'+esc(String(x.id))+'" title="Haal dit kledingstuk uit de favoriet">'+(x.photo?'<img src="'+x.photo+'" alt="">':'')+'<small>− '+esc(x.name)+'</small></button>').join('')||'<p class="v17-summary">Nog geen kleding gekozen.</p>';
@@ -921,7 +945,7 @@ byId('v17SaveFavorite').onclick=async()=>{
   const json=JSON.stringify(state);localStorage.setItem('mijn-kledingkast-live-v7-extras',json);
   const saved=JSON.parse(localStorage.getItem('mijn-kledingkast-live-v7-extras')||'{}').favorites?.find(f=>String(f.id)===id);
   if(!saved||saved.ids.length!==ids.length||saved.lookPhotoId!==lookPhotoId)throw Error('Favoriet is niet opgeslagen.');
-  v7RenderFavorites();if(window.__mkGenerateLooks)window.__mkGenerateLooks();note('Favoriet bewaard.');closeFavoriteEditor(true);
+  v7RenderFavorites();renderOutfitGallery();if(window.__mkGenerateLooks)window.__mkGenerateLooks();note('Favoriet bewaard.');closeFavoriteEditor(true);
  }catch(err){alert('Bewaren mislukt: '+err.message)}
 };
 // Capture edit clicks before the old, unrelated look editor receives them.
@@ -945,7 +969,8 @@ byId('wardrobeLooksOpen').onclick=()=>{
 };
 function galleryStatus(text,err=false){const status=byId('v18GalleryStatus');status.textContent=text;status.style.color=err?'#a53c36':'#68584e'}
 function renderOutfitGallery(){
- const all=[...v18LookCache.entries()].filter(([id,photo])=>typeof photo==='string'&&photo.startsWith('data:image/'));
+ const inUse=new Set(v7Favorites().map(f=>String(Object.prototype.hasOwnProperty.call(f,'lookPhotoId')?f.lookPhotoId:(v18LookCache.has(String(f.id))?f.id:''))).filter(id=>id&&id!=='null'));
+ const all=[...v18LookCache.entries()].filter(([id,photo])=>!inUse.has(String(id))&&typeof photo==='string'&&photo.startsWith('data:image/'));
  byId('v18PhotoCount').textContent=String(all.length);
  byId('v18PhotoGallery').innerHTML=all.length?all.map(([id,photo])=>'<article class="v18-photo-tile"><img src="'+photo+'" alt="Complete outfit"><div class="v18-photo-actions"><button type="button" class="btn" data-v18replace="'+esc(id)+'">Vervang</button><button type="button" class="btn" data-v18delete="'+esc(id)+'">Verwijder</button></div></article>').join(''):'<p class="v17-summary">Nog geen outfitfoto’s.</p>';
  byId('v18OutfitCategory').hidden=!!categoryChoice.value&&categoryChoice.value!=="Outfitfoto's";
@@ -978,6 +1003,8 @@ byId('v18GalleryInput').onchange=async e=>{
  }catch(err){galleryStatus('Outfitfoto niet opgeslagen: '+err.message,true);alert('Outfitfoto niet opgeslagen: '+err.message)}
  finally{galleryReplaceId=null;e.target.value='';byId('v18AddPhoto').disabled=false}
 };
+// Deleting a favorite makes its photo available again in the wardrobe gallery.
+document.addEventListener('click',event=>{if(event.target.closest('[data-v7favdel]'))setTimeout(()=>{renderOutfitGallery();},0)});
 const originalCacheRefresh=window.__mkRefreshLookCache;
 window.__mkRefreshLookCache=async()=>{await originalCacheRefresh();v18LookCache=new Map((await lookRecords()).map(x=>[String(x.id),x.photo]));renderOutfitGallery()};
 const originalRestore=byId('importFile').onchange;
@@ -1023,4 +1050,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script></body></html>
+</script><!-- Mijn Kledingkast: 16Z, 2026-12-05 -->
+</body></html>
