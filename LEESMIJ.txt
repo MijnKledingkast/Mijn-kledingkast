@@ -1,4 +1,7 @@
-Mijn Kledingkast - update 16Z (5 december 2026)
+Mijn Kledingkast - update 16ZA (5 december 2026)
+
+Extra correctie 16ZA:
+- Vakantievoorstellen negeren alle seizoensminimumaantallen. De gewone outfitvoorstellen houden hun seizoenseisen.
 
 Wijzigingen:
 - Per meteorologisch seizoen gelden minimumaantallen expliciet seizoensgebonden kledingstukken in outfitvoorstellen.

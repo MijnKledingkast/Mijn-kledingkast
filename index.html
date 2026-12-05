@@ -424,7 +424,7 @@ function v16ValidLook(look,season,strict=true){
  const gs=look.map(group);if(gs.includes('dress')&&gs.includes('top'))return false;
  if(look.filter(x=>group(x)==='layer').length>1)return false;
  if(look.some(x=>/blazer/i.test(x.name))&&look.some(x=>/vest|cardigan/i.test(x.name)))return false;
- return v19SeasonEnough(look)&&(!strict||v16SeasonMatch(look,season));
+ return (holiday||v19SeasonEnough(look))&&(!strict||v16SeasonMatch(look,season));
 }
 function generate(){
  if(!db){$('todayResults').innerHTML='<p class="v13-loading">Even je kledingkast laden…</p>';return}
