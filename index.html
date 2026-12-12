@@ -821,6 +821,20 @@ window.__mkRefreshLookCache=v16RefreshLookCache;window.__mkGenerateLooks=generat
 (function(){
 'use strict';
 const byId=id=>document.getElementById(id);
+// 16ZK: these functions belong in THIS editor/gallery script scope.
+// A different, isolated script has its own helpers and cannot expose them here.
+const v22EditorSeasons=['lente','zomer','herfst','winter'];
+function v22FavSeasons(f){
+ const value=f&&f.favoriteSeasons;
+ const valid=Array.isArray(value)?[...new Set(value.filter(x=>v22EditorSeasons.includes(x)))]:[];
+ return valid.length?valid:[...v22EditorSeasons];
+}
+function v22FavSeasonAllowed(f){
+ const m=new Date().getMonth();
+ const season=m===11||m<=1?'winter':m<=4?'lente':m<=7?'zomer':'herfst';
+ return v22FavSeasons(f).includes(season);
+}
+
 const note=(message,error=false)=>{const e=byId('storageStatus');if(e){e.textContent=message;e.style.color=error?'#a53c36':'#645951'}};
 const day=()=>new Date().toLocaleDateString('sv-SE');
 const plusDays=(s,n)=>{let d=new Date((s||day()).slice(0,10)+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')};
@@ -1280,5 +1294,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZJ, 2026-12-12 -->
+</script><!-- Mijn Kledingkast: 16ZK, 2026-12-12 -->
 </body></html>
