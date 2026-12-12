@@ -185,7 +185,7 @@ header{background:#ddc9b8;border-bottom-color:#b99e86}
 <div id="v18PhotoChoices" class="v18-photo-gallery"></div>
 <h3>Gekozen kleding en accessoires</h3><div id="v17Chosen" class="v17-piecegrid"></div>
 <div id="v17Count" class="v17-summary"></div>
-<div id="v22FavoriteSeasons" class="v22-season-icons" role="group" aria-label="Geschikte seizoenen voor deze favoriet"></div>
+<div id="v22FavoriteSeasons" class="v22-season-icons" role="group" aria-label="Geschikte seizoenen voor deze favoriet"><button type="button" data-v22season="lente" aria-label="Lente" title="Lente" aria-pressed="true">🌸</button><button type="button" data-v22season="zomer" aria-label="Zomer" title="Zomer" aria-pressed="true">☀️</button><button type="button" data-v22season="herfst" aria-label="Herfst" title="Herfst" aria-pressed="true">🍁</button><button type="button" data-v22season="winter" aria-label="Winter" title="Winter" aria-pressed="true">❄️</button></div>
 <div class="v17-actions" aria-label="Favoriet direct bevestigen"><button id="v17CancelFavoriteTop" type="button" class="btn">Annuleren</button><button id="v17SaveFavoriteTop" type="button" class="btn primary">Wijzigingen bewaren</button></div>
 <h3>Kleding toevoegen</h3><label>Zoek kleding of accessoires<input id="v17Search" type="search" placeholder="Zoek in je schatkamer"></label>
 <div id="v17CategoryPicker"></div>
@@ -992,7 +992,7 @@ function groupedPicker(clothes){return categoryOrder.map(cat=>({cat,xs:clothes.f
  '</div></div>').join('')}
 function renderFavoriteEditor(){
  const symbols=[['lente','🌸'],['zomer','☀️'],['herfst','🍁'],['winter','❄️']];
- byId('v22FavoriteSeasons').innerHTML=symbols.map(([season,icon])=>'<button type="button" data-v22season="'+season+'" aria-label="'+season+'" title="'+season+'" aria-pressed="'+favEditSeasons.includes(season)+'">'+icon+'</button>').join('');
+ for(const [season] of symbols){const button=byId('v22FavoriteSeasons').querySelector('[data-v22season="'+season+'"]');if(button)button.setAttribute('aria-pressed',String(favEditSeasons.includes(season)));}
  byId('v17EditHeading').textContent=favEditId?'Favoriet aanpassen':'Nieuwe favoriete combinatie';
  showPhotoPreview();const withPhoto=!!effectiveFavoritePhoto(),limit=withPhoto?7:8;
  const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>photo&&photo.startsWith('data:image/'));
@@ -1280,5 +1280,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZI, 2026-12-12 -->
+</script><!-- Mijn Kledingkast: 16ZJ, 2026-12-12 -->
 </body></html>
