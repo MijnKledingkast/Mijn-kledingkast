@@ -166,6 +166,11 @@ header{background:#ddc9b8;border-bottom-color:#b99e86}
 #v18PhotoGallery .v20-unused > img{opacity:.52;filter:saturate(.78) blur(.28px)}
 #v18PhotoGallery .v20-used > img{opacity:1;filter:none}
 #v17OutfitEditor .v17-actions[aria-label="Favoriet direct bevestigen"]{margin:8px 0 15px}
+
+.v22-season-icons{display:flex;gap:7px;align-items:center;margin:10px 0 12px;flex-wrap:wrap}
+.v22-season-icons button{width:37px;height:37px;display:grid;place-items:center;padding:0;border:1px solid #d6cabb;border-radius:10px;background:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:none}
+.v22-season-icons button[aria-pressed="true"]{background:#e8d9c8;border:2px solid #866e52}
+.v22-season-icons button:focus-visible{outline:2px solid #866e52;outline-offset:3px}
 </style></head><body><main class="wrap"><div id="reminderBanner" hidden role="status"></div><div class="global-actions"><button id="globalWash" class="btn" type="button">✓ Was gedaan</button><span id="storageStatus" role="status" aria-live="polite"></span></div><div class="tabs"><button class="btn active" id="tabWardrobe" type="button">Mijn schatkamer</button><button class="btn" id="tabPlanner" type="button" hidden>✦ Outfitplanner</button><button class="btn" id="tabToday" type="button">Dress to impress!</button><button class="btn" id="tabTravel" type="button">Vakantiekoffer</button><button class="btn" id="tabFavorites" type="button">♡ Favorieten</button><button class="btn" id="tabUnworn" type="button">Mijn weggooilijst</button><button class="btn" id="tabAgenda" type="button">Outfitagenda</button></div><section id="plannerPanel" class="panel-hidden"><div class="planner"><h2>Wat trek ik aan?</h2><p>Combineer je eigen kleding. Kies een gelegenheid, seizoen en weertype. Je kunt steeds een nieuw voorstel maken.</p><div class="planner-controls"><label>Gelegenheid<select id="planOcc"><option value="">Maakt niet uit</option><option>Kantoor formeel</option><option>Kantoor informeel</option><option>Thuis</option><option>Uitjes</option><option>Party</option><option>Vrije tijd</option></select></label><label>Weertype<select id="planWeather"><option value="luchtig">Mussen vallen van het dak</option><option value="koel">Lekker zomers</option><option value="aangenaam" selected>Jas aan, jas uit</option><option value="warm">Brrr, frisjes!</option><option value="extra">IJspegels aan je neus</option></select></label><label>Seizoen<select id="planSeason"><option value="">Elk seizoen</option><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Stijl<select id="planStyle"><option value="balanced">Verzorgd & veelzijdig</option><option value="dressy">Extra chic</option><option value="relaxed">Ontspannen</option></select></label></div><button class="btn primary wide" id="makeLook" type="button">✦ Stel mijn outfit samen</button><div id="lookResult" aria-live="polite"><p>Maak je eerste combinatie met de kleding die al in je kast staat.</p></div></div></section>
 <section id="todayPanel" class="panel-hidden v6-panel"><h2>Dress to impress!</h2><p></p><div id="todayResults" class="v11-outfits" aria-live="polite"></div><div class="v6-controls" hidden><label>Gelegenheid<select id="todayOcc"><option value="">Maakt niet uit</option><option value="Kantoor formeel">Chic de la chic</option><option value="Kantoor informeel">Werk aan de winkel</option><option value="Thuis">Lekker thuis</option><option value="Vrije tijd">De hort op</option><option value="Uitjes">Een avondje uit</option><option value="Party">Tijd om te schitteren</option></select></label><label>Seizoen<select id="todaySeason"><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Temperatuur<select id="todayTemp"><option value="normal">Normaal voor het seizoen</option><option value="warmer">Warmer weer – luchtiger</option><option value="kouder">Kouder weer – warmer aankleden</option></select></label></div><input id="todayWeather" type="hidden" value="aangenaam"><select id="todayStyle" hidden><option value="balanced">Verzorgd</option></select><button id="surpriseGenerate" hidden>Verras me</button><button class="btn primary wide" id="todayGenerate" type="button">↻ Alternatieven</button><label class="v11-holiday"><input type="checkbox" id="v11Holiday"> Ik ben op vakantie – gebruik alleen mijn vakantiekoffer</label></section>
 <section id="travelPanel" class="panel-hidden v6-panel"><h2>Klaar voor vertrek! ✈️</h2><div class="v6-controls" hidden><label>Bestemming<input id="travelPlace" placeholder="Bijvoorbeeld Argentinië"></label><label>Aantal dagen<input id="travelDays" type="number" min="1" max="60" value="7"></label><label>Klimaat<select id="travelClimate"><option value="warm">Brrr, frisjes!</option><option value="mild" selected>Gemengd / zacht</option><option value="cold">Koud</option></select></label><label>Wassen tijdens vakantie<select id="travelWash"><option value="no">Niet wassen</option><option value="yes">Wel wassen</option></select></label><label>Reissoort<select id="travelType"><option value="leisure">Vakantie</option><option value="business">Zakelijk</option><option value="mixed">Afwisselend</option></select></label></div><label>Maximum kledinggewicht (kg)<input id="travelMax" type="number" min="0.5" step="0.5" value="15"></label><button class="btn primary" id="travelGenerate">Bekijk mijn koffer</button><button class="btn primary" type="button" id="showPackedOutfits">✦ Toon outfits uit mijn koffer</button><input type="checkbox" id="v11HolidayTravel" hidden aria-hidden="true"><div id="travelResults" class="v6-results"></div></section>
@@ -180,6 +185,7 @@ header{background:#ddc9b8;border-bottom-color:#b99e86}
 <div id="v18PhotoChoices" class="v18-photo-gallery"></div>
 <h3>Gekozen kleding en accessoires</h3><div id="v17Chosen" class="v17-piecegrid"></div>
 <div id="v17Count" class="v17-summary"></div>
+<div id="v22FavoriteSeasons" class="v22-season-icons" role="group" aria-label="Geschikte seizoenen voor deze favoriet"></div>
 <div class="v17-actions" aria-label="Favoriet direct bevestigen"><button id="v17CancelFavoriteTop" type="button" class="btn">Annuleren</button><button id="v17SaveFavoriteTop" type="button" class="btn primary">Wijzigingen bewaren</button></div>
 <h3>Kleding toevoegen</h3><label>Zoek kleding of accessoires<input id="v17Search" type="search" placeholder="Zoek in je schatkamer"></label>
 <div id="v17CategoryPicker"></div>
@@ -507,11 +513,67 @@ function v20HolidayGenerate(){
  generated=results.slice(0,6);
  $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<6?'<p class="v11-empty">Met deze koffer zijn momenteel '+generated.length+' verschillende complete outfits mogelijk. Voeg andere jurken, tops of broeken toe voor meer variatie.</p>':'');
 }
+// 16ZI: per-favorite seasonal selection, independent of garment labels.
+const v22SeasonNames=['lente','zomer','herfst','winter'];
+function v22CurrentSeason(){const month=new Date().getMonth()+1;return month===12||month<=2?'winter':month<=5?'lente':month<=8?'zomer':'herfst'}
+function v22FavSeasons(f){const a=f?.favoriteSeasons;return Array.isArray(a)&&a.some(x=>v22SeasonNames.includes(x))?[...new Set(a.filter(x=>v22SeasonNames.includes(x)))]:[...v22SeasonNames]}
+function v22FavSeasonAllowed(f){return v22FavSeasons(f).includes(v22CurrentSeason())}
+function v22FavStructurallyValid(look){if(!look||!fullBase(look))return false;const gs=look.map(group);return !(gs.includes('dress')&&gs.includes('top'))&&look.filter(x=>group(x)==='layer'&&!v22IsCoat(x)).length<=1}
+function v22IsCoat(x){const t=(String(x?.name||'')+' '+String(x?.category||'')).toLowerCase();return displayCategory(x)==='Jassen'||/\b(winterjas|zomerjas|regenjas|overjas|mantel|parka|coat|puffer|trenchcoat)\b/.test(t)}
+function v22IsLightTop(x){return group(x)==='top'&&/spaghetti|hemdje|tanktop|singlet|strapless|mouwloos|topje|crop\s*top/.test((x.name+' '+(x.notes||'')).toLowerCase())}
+function v22ColorFamily(x){const a=String(x.color||'').toLowerCase().replace(/[-_/]/g,' ');
+ if(/beige|camel|zand|taupe|ecru|cr[eè]me|ivoor|khaki|cognac|bruin|chocol|caramel|nude|mokka|stone/.test(a))return 'earth';
+ if(/bordeaux|wijnrood|burgundy|aubergine|pruim/.test(a))return 'wine';
+ if(/roze|rose|fuchsia|magenta|pink/.test(a))return 'pink';
+ if(/marine|navy|blauw|blue|indigo|denim|petrol/.test(a))return 'blue';
+ if(/groen|olijf|salie|mint|jade|smaragd|mosgroen/.test(a))return 'green';
+ if(/paars|lila|lavendel|violet/.test(a))return 'purple';
+ if(/rood|koraal|roest|terracotta|oranje/.test(a))return 'red';
+ if(/geel|oker|mosterd|goud/.test(a))return 'yellow';
+ if(/grijs|antraciet|greige|zilver/.test(a))return 'gray';
+ if(/zwart|black/.test(a))return 'black';
+ if(/wit|white/.test(a))return 'white';return 'unknown';}
+function v22ColorScore(look){const basis=look.filter(x=>['dress','top','bottom','layer'].includes(group(x))&&!v22IsCoat(x));
+ const families=basis.map(v22ColorFamily).filter(c=>c!=='unknown');const major=families.filter(c=>!['white','black','gray'].includes(c));
+ const distinct=new Set(major),neutrals=new Set(families.filter(c=>['white','black','gray'].includes(c)));
+ if(distinct.size>2)return -120;
+ let score=distinct.size===1?80:distinct.size===0?36:distinct.size===2?-24:0;
+ if(distinct.has('earth')&&(neutrals.has('white')||neutrals.has('gray')))score+=10;
+ if(distinct.has('blue')&&neutrals.has('white'))score+=8;
+ if(distinct.size===2){const arr=[...distinct].sort().join('|');if(['blue|green','pink|wine','earth|wine','earth|green'].includes(arr))score+=23;}
+ const colorNames=basis.map(x=>String(x.color||'').toLowerCase()).filter(Boolean);
+ if(colorNames.length>=2&&new Set(colorNames).size===1)score+=16;
+ return score;}
+function v22FavStyleScore(look){const favs=v7Favorites();const ids=new Set(look.map(x=>String(x.id)));const core=look.filter(x=>['dress','top','bottom','layer'].includes(group(x))).map(x=>String(x.id));
+ let score=0;for(const f of favs){const set=new Set((f.ids||[]).map(String));const hits=core.filter(id=>set.has(id)).length;if(hits>=2)score+=Math.min(14,(hits-1)*7)}
+ return Math.min(34,score);}
+function v22OutfitScore(look,used){if(!look||!v16ValidLook(look,v16Season(),false)||look.some(v22IsCoat))return -1e6;
+ const base=look.filter(x=>['dress','top','bottom'].includes(group(x)));
+ if(v22CurrentSeason()==='winter'&&base.some(v22IsLightTop)&&!look.some(x=>group(x)==='layer'&&!v22IsCoat(x)))return -1e6;
+ let score=v22ColorScore(look)+v22FavStyleScore(look);
+ if(score< -60)return -1e6;
+ score+=look.filter(x=>!used.has(String(x.id))).length*6;
+ if(v22CurrentSeason()==='winter'&&look.some(x=>group(x)==='layer'&&!v22IsCoat(x)))score+=6;
+ if(look.some(x=>group(x)==='shoe'&&/sandaal|slipper|espadrille/i.test(x.name))&&['winter','herfst'].includes(v22CurrentSeason()))score-=25;
+ return score;}
+function v22MakeNew(available,seed){const season=v16Season(),valid=available.filter(x=>eligible(x,season)&&!v22IsCoat(x));
+ const shuffled=a=>a[Math.floor(Math.random()*a.length)];const kinds=k=>valid.filter(x=>group(x)===k);
+ const dresses=kinds('dress'),tops=kinds('top'),bottoms=kinds('bottom'),layers=kinds('layer');let look=[];
+ if(dresses.length&&(!tops.length||!bottoms.length||seed%4===0))look=[shuffled(dresses)];
+ else if(tops.length&&bottoms.length)look=[shuffled(tops),shuffled(bottoms)];else return null;
+ const needLayer=['winter','herfst'].includes(v22CurrentSeason())&&look.some(v22IsLightTop);
+ if(needLayer&&!layers.length)return null;
+ if(layers.length&&(needLayer||Math.random()<0.45)){const layer=shuffled(layers.filter(x=>!look.some(y=>String(y.id)===String(x.id))));if(layer)look.push(layer)}
+ const shoes=kinds('shoe').filter(x=>!look.includes(x));if(shoes.length)look.push(shuffled(shoes));
+ const accessories=kinds('accessory').filter(x=>!look.includes(x));if(accessories.length&&look.length<4&&Math.random()<0.7)look.push(shuffled(accessories));
+ if(!v16ValidLook(look,season,false))return null;
+ if(needLayer&&!look.some(x=>group(x)==='layer'))return null;
+ return look;}
 function generate(){
  if(holiday)return v20HolidayGenerate();
  if(!db){$('todayResults').innerHTML='<p class="v13-loading">Even je kledingkast laden…</p>';return}
  const available=pool(),season=holiday?'':v16Season(),target=6,seen=new Set(),results=[];
- const add=(look,label,strict=true)=>{if(!v16ValidLook(look,season,strict))return false;const sig=signature(look);if(seen.has(sig))return false;seen.add(sig);results.push({look,label});return true};
+ const add=(look,label,strict=true)=>{if(label==='♡ Favoriet'&&!holiday? !v22FavStructurallyValid(look) : !v16ValidLook(look,season,strict))return false;const sig=signature(look);if(seen.has(sig))return false;seen.add(sig);results.push({look,label});return true};
  const candidates=v7Favorites().map(f=>{
   const suitcaseIds=suitcase();
   // Shoes and accessories absent from luggage are optional for holiday favorites.
@@ -520,8 +582,8 @@ function generate(){
   const requiredPresent=requiredIds.every(id=>available.some(x=>String(x.id)===id));
   const look=ids.map(id=>available.find(x=>String(x.id)===id)).filter(Boolean);
   return {f,look,requiredPresent};
- }).filter(o=>o.requiredPresent&&v16ValidLook(o.look,season,false));
- const seasonal=candidates.filter(o=>v16SeasonMatch(o.look,season));
+ }).filter(o=>o.requiredPresent&&(holiday?v16ValidLook(o.look,season,false):v22FavSeasonAllowed(o.f)&&v22FavStructurallyValid(o.look)));
+ const seasonal=candidates; // explicit favorite season takes priority over garment season tags
  const favCount=holiday?2:3;
  const favPool=[...seasonal,...candidates.filter(o=>!seasonal.includes(o))];
  const chosen=v16FavRotation(seasonal.length>=favCount?seasonal:favPool,favCount);
@@ -530,12 +592,12 @@ function generate(){
  const used=()=>new Set(results.flatMap(r=>r.look.map(x=>String(x.id))));
  for(const label of categories){let best=null,bestScore=-1e8;
   for(let i=0;i<450;i++){
-   let look=makeNew(available,season,'',Math.floor(Math.random()*100000)+i*13,label==='Chic de la chic'?'chic':label==='Comfi'?'casual':'balanced');
+   let look=v22MakeNew(available,Math.floor(Math.random()*100000)+i*13);
    if(!look)continue;
    if(label==='Comfi')look=look.filter(x=>group(x)!=='accessory');
    if(!v16ValidLook(look,season,false)||seen.has(signature(look)))continue;
-   let score=look.filter(x=>!used().has(String(x.id))).length*3;
-   if(v16SeasonMatch(look,season))score+=10;
+   let score=v22OutfitScore(look,used());if(score<=-1e5)continue;
+   if(v16SeasonMatch(look,season))score+=7;
    if(label==='Chic de la chic')score+=look.filter(x=>v13Festive(x)).length*3+look.filter(x=>['shoe','accessory'].includes(group(x))).length;
    if(label==='Voor kantoor')score+=look.filter(x=>(x.occasions||[]).some(v=>/kantoor/i.test(v))).length*3;
    if(label==='Comfi')score+=look.filter(x=>fitOf(x)==='Comfort').length*2;
@@ -544,7 +606,7 @@ function generate(){
   if(best)add(best,label,false);
  }
  for(let tries=0;tries<500&&results.length<target;tries++){
-  const look=makeNew(available,season,'',Math.floor(Math.random()*100000),'balanced');add(look,holiday?'Vakantie':'Verrassend',false)
+  const look=v22MakeNew(available,Math.floor(Math.random()*100000));if(v22OutfitScore(look,used())>15)add(look,'Verrassend',false)
  }
  generated=results.slice(0,target);
  $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<target?'<p class="v11-empty">Er zijn momenteel '+generated.length+' complete combinaties mogelijk.</p>':'');
@@ -894,6 +956,7 @@ const favPanel=byId('favoritesPanel');
 const addFavoriteBtn=document.createElement('button');addFavoriteBtn.type='button';addFavoriteBtn.id='v17AddFavorite';
 addFavoriteBtn.className='btn primary v17-addfavorite';addFavoriteBtn.textContent='＋ Nieuwe favoriet';
 favPanel.insertBefore(addFavoriteBtn,byId('favoritesResults').previousElementSibling);
+let favEditSeasons=['lente','zomer','herfst','winter'];
 let favEditId=null,favEditIds=[],favPhotoBefore=null,favPhotoPending=null,favPhotoDelete=false;let favPhotoSaveBusy=false;
 let favSelectedPhotoId=null; // independent picture from the Outfitfoto's category
 let galleryReplaceId=null;
@@ -901,13 +964,13 @@ let v18LookCache=new Map();
 let outfitSeasonMeta=new Map();
 const favSection=byId('v17OutfitEditor');
 function closeFavoriteEditor(goBack=true){if(favPhotoSaveBusy){alert('Je outfitfoto wordt nog opgeslagen.');return}favSection.hidden=true;byId('wardrobePanel').classList.remove('v17-editing');
- favEditId=null;favEditIds=[];favPhotoBefore=null;favPhotoPending=null;favPhotoDelete=false;favSelectedPhotoId=null;
+ favEditId=null;favEditIds=[];favEditSeasons=['lente','zomer','herfst','winter'];favPhotoBefore=null;favPhotoPending=null;favPhotoDelete=false;favSelectedPhotoId=null;
  byId('v17PhotoInput').value='';if(goBack)showTab('favorites')}
 async function openFavoriteEditor(id){
  if(!db){alert('Je kledingkast is nog niet geladen.');return}
  const f=id==null?null:v7Favorites().find(f=>String(f.id)===String(id));
  if(id!=null&&!f){alert('Deze favoriet is niet gevonden.');return}
- favEditId=f?String(f.id):null;favEditIds=(f?.ids||[]).map(String);
+ favEditId=f?String(f.id):null;favEditIds=(f?.ids||[]).map(String);favEditSeasons=v22FavSeasons(f);
  favPhotoPending=null;favPhotoDelete=false;favPhotoBefore=null;
  byId('v17PhotoInput').value='';byId('v17Search').value='';byId('v17PhotoStatus').textContent='Kies een outfitfoto uit Mijn schatkamer.';byId('v17PhotoStatus').classList.remove('v17-error');
  try{await ensureDBReady();await window.__mkRefreshLookCache();}
@@ -928,6 +991,8 @@ function groupedPicker(clothes){return categoryOrder.map(cat=>({cat,xs:clothes.f
  g.xs.map(x=>'<button type="button" class="v17-piece" data-v17add="'+esc(String(x.id))+'" aria-label="Voeg '+esc(x.name)+' toe">'+(x.photo?'<img loading="lazy" src="'+x.photo+'" alt="">':'<span>Geen foto</span>')+'<small>'+esc(x.name)+'</small></button>').join('')+
  '</div></div>').join('')}
 function renderFavoriteEditor(){
+ const symbols=[['lente','🌸'],['zomer','☀️'],['herfst','🍁'],['winter','❄️']];
+ byId('v22FavoriteSeasons').innerHTML=symbols.map(([season,icon])=>'<button type="button" data-v22season="'+season+'" aria-label="'+season+'" title="'+season+'" aria-pressed="'+favEditSeasons.includes(season)+'">'+icon+'</button>').join('');
  byId('v17EditHeading').textContent=favEditId?'Favoriet aanpassen':'Nieuwe favoriete combinatie';
  showPhotoPreview();const withPhoto=!!effectiveFavoritePhoto(),limit=withPhoto?7:8;
  const availablePhotos=[...v18LookCache.entries()].filter(([id,photo])=>photo&&photo.startsWith('data:image/'));
@@ -949,6 +1014,9 @@ byId('v17CategoryPicker').addEventListener('click',e=>{const el=e.target.closest
 byId('v17Chosen').addEventListener('click',e=>{const el=e.target.closest('[data-v17remove]');if(!el)return;
  favEditIds=favEditIds.filter(id=>id!==el.dataset.v17remove);renderFavoriteEditor()});
 byId('v17Search').oninput=renderFavoriteEditor;
+byId('v22FavoriteSeasons').addEventListener('click',e=>{const btn=e.target.closest('[data-v22season]');if(!btn)return;const s=btn.dataset.v22season;
+ if(favEditSeasons.includes(s)){if(favEditSeasons.length===1)return;favEditSeasons=favEditSeasons.filter(x=>x!==s)}else favEditSeasons.push(s);
+ renderFavoriteEditor();});
 byId('v18PhotoChoices').addEventListener('click',e=>{
  const button=e.target.closest('[data-v18choose]');if(!button)return;
  const id=button.dataset.v18choose;
@@ -1024,7 +1092,7 @@ byId('v17SaveFavorite').onclick=async()=>{
  if(ids.length&&state.favorites.some(f=>String(f.id)!==favEditId&&(f.ids||[]).map(String).sort().join('|')===sig&&String(f.lookPhotoId||'')===String(lookPhotoId||''))){alert('Deze combinatie staat al bij je favorieten.');return}
  const id=favEditId||('fav-'+Date.now()+'-'+Math.random().toString(36).slice(2));
  const previous=state.favorites.find(f=>String(f.id)===id);
- const changed={...(previous||{}),id,ids,lookPhotoId,lookPhotoHidden:!!(previous&&(previous.lookPhotoId||v18LookCache.has(String(id)))&&!lookPhotoId),date:previous?.date||day(),name:previous?.name||''};
+ const changed={...(previous||{}),id,ids,favoriteSeasons:[...favEditSeasons],lookPhotoId,lookPhotoHidden:!!(previous&&(previous.lookPhotoId||v18LookCache.has(String(id)))&&!lookPhotoId),date:previous?.date||day(),name:previous?.name||''};
  if(previous)state.favorites=state.favorites.map(f=>String(f.id)===id?changed:f);
  else state.favorites.push(changed);
  try{
@@ -1102,7 +1170,13 @@ function renderOutfitGallery(){
  const isHoliday=byId('v11Holiday').checked;
  let packed=new Set();
  if(isHoliday){try{const arr=JSON.parse(localStorage.getItem('mijn-kledingkast-live-v8-travel')||'[]');if(Array.isArray(arr))packed=new Set(arr.map(String))}catch{}}
- const all=[...v18LookCache.entries()].filter(([id,photo])=>typeof photo==='string'&&photo.startsWith('data:image/')&&(isHoliday?v21HolidayPhotoAllowed(id,packed):['Hele jaar',currentSeason].includes(v20SeasonOfOutfit(id))));
+ const all=[...v18LookCache.entries()].filter(([id,photo])=>{
+  if(typeof photo!=='string'||!photo.startsWith('data:image/'))return false;
+  if(isHoliday)return v21HolidayPhotoAllowed(id,packed);
+  const linked=v7Favorites().filter(f=>v20FavoritePhotoKey(f)===String(id));
+  if(linked.length)return linked.some(f=>v22FavSeasonAllowed(f));
+  return ['Hele jaar',currentSeason].includes(v20SeasonOfOutfit(id));
+ });
  byId('v18PhotoCount').textContent=String(all.length);
  byId('v18PhotoGallery').innerHTML=all.length?all.map(([id,photo])=>{
   const used=inUse.has(String(id));
@@ -1206,5 +1280,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZG, 2026-12-05 -->
+</script><!-- Mijn Kledingkast: 16ZI, 2026-12-12 -->
 </body></html>
