@@ -171,6 +171,17 @@ header{background:#ddc9b8;border-bottom-color:#b99e86}
 .v22-season-icons button{width:37px;height:37px;display:grid;place-items:center;padding:0;border:1px solid #d6cabb;border-radius:10px;background:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:none}
 .v22-season-icons button[aria-pressed="true"]{background:#e8d9c8;border:2px solid #866e52}
 .v22-season-icons button:focus-visible{outline:2px solid #866e52;outline-offset:3px}
+</style><style id="v23-outfit-layout">
+/* Five calm, vertical outfit cards. Larger complete outfit photos when provided. */
+#todayResults.v11-outfits{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:8px;padding:9px}
+#todayResults .v11-outfit{width:100%;min-height:0;padding:7px 9px}
+#todayResults .v11-title{font-size:13px;margin:0 0 5px}
+#todayResults .v11-photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:center;min-height:0}
+#todayResults .v11-photos img{width:100%;height:auto;max-height:67px;aspect-ratio:3/4;object-fit:contain}
+#todayResults .v11-photos:has(.v16-complete-photo){grid-template-columns:minmax(0,40%) repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#todayResults .v11-photos .v16-complete-photo{grid-column:1;grid-row:1 / span 2;max-height:137px;height:137px;width:100%;object-fit:contain}
+#todayResults .v11-photos:has(.v16-complete-photo) img:not(.v16-complete-photo){max-height:64px}
+@media (max-width:380px){#todayResults .v11-photos .v16-complete-photo{height:112px;max-height:112px}#todayResults .v11-photos:has(.v16-complete-photo) img:not(.v16-complete-photo){max-height:53px}}
 </style></head><body><main class="wrap"><div id="reminderBanner" hidden role="status"></div><div class="global-actions"><button id="globalWash" class="btn" type="button">✓ Was gedaan</button><span id="storageStatus" role="status" aria-live="polite"></span></div><div class="tabs"><button class="btn active" id="tabWardrobe" type="button">Mijn schatkamer</button><button class="btn" id="tabPlanner" type="button" hidden>✦ Outfitplanner</button><button class="btn" id="tabToday" type="button">Dress to impress!</button><button class="btn" id="tabTravel" type="button">Vakantiekoffer</button><button class="btn" id="tabFavorites" type="button">♡ Favorieten</button><button class="btn" id="tabUnworn" type="button">Mijn weggooilijst</button><button class="btn" id="tabAgenda" type="button">Outfitagenda</button></div><section id="plannerPanel" class="panel-hidden"><div class="planner"><h2>Wat trek ik aan?</h2><p>Combineer je eigen kleding. Kies een gelegenheid, seizoen en weertype. Je kunt steeds een nieuw voorstel maken.</p><div class="planner-controls"><label>Gelegenheid<select id="planOcc"><option value="">Maakt niet uit</option><option>Kantoor formeel</option><option>Kantoor informeel</option><option>Thuis</option><option>Uitjes</option><option>Party</option><option>Vrije tijd</option></select></label><label>Weertype<select id="planWeather"><option value="luchtig">Mussen vallen van het dak</option><option value="koel">Lekker zomers</option><option value="aangenaam" selected>Jas aan, jas uit</option><option value="warm">Brrr, frisjes!</option><option value="extra">IJspegels aan je neus</option></select></label><label>Seizoen<select id="planSeason"><option value="">Elk seizoen</option><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Stijl<select id="planStyle"><option value="balanced">Verzorgd & veelzijdig</option><option value="dressy">Extra chic</option><option value="relaxed">Ontspannen</option></select></label></div><button class="btn primary wide" id="makeLook" type="button">✦ Stel mijn outfit samen</button><div id="lookResult" aria-live="polite"><p>Maak je eerste combinatie met de kleding die al in je kast staat.</p></div></div></section>
 <section id="todayPanel" class="panel-hidden v6-panel"><h2>Dress to impress!</h2><p></p><div id="todayResults" class="v11-outfits" aria-live="polite"></div><div class="v6-controls" hidden><label>Gelegenheid<select id="todayOcc"><option value="">Maakt niet uit</option><option value="Kantoor formeel">Chic de la chic</option><option value="Kantoor informeel">Werk aan de winkel</option><option value="Thuis">Lekker thuis</option><option value="Vrije tijd">De hort op</option><option value="Uitjes">Een avondje uit</option><option value="Party">Tijd om te schitteren</option></select></label><label>Seizoen<select id="todaySeason"><option>Lente/Zomer</option><option>Herfst/Winter</option></select></label><label>Temperatuur<select id="todayTemp"><option value="normal">Normaal voor het seizoen</option><option value="warmer">Warmer weer – luchtiger</option><option value="kouder">Kouder weer – warmer aankleden</option></select></label></div><input id="todayWeather" type="hidden" value="aangenaam"><select id="todayStyle" hidden><option value="balanced">Verzorgd</option></select><button id="surpriseGenerate" hidden>Verras me</button><button class="btn primary wide" id="todayGenerate" type="button">↻ Alternatieven</button><label class="v11-holiday"><input type="checkbox" id="v11Holiday"> Ik ben op vakantie – gebruik alleen mijn vakantiekoffer</label></section>
 <section id="travelPanel" class="panel-hidden v6-panel"><h2>Klaar voor vertrek! ✈️</h2><div class="v6-controls" hidden><label>Bestemming<input id="travelPlace" placeholder="Bijvoorbeeld Argentinië"></label><label>Aantal dagen<input id="travelDays" type="number" min="1" max="60" value="7"></label><label>Klimaat<select id="travelClimate"><option value="warm">Brrr, frisjes!</option><option value="mild" selected>Gemengd / zacht</option><option value="cold">Koud</option></select></label><label>Wassen tijdens vakantie<select id="travelWash"><option value="no">Niet wassen</option><option value="yes">Wel wassen</option></select></label><label>Reissoort<select id="travelType"><option value="leisure">Vakantie</option><option value="business">Zakelijk</option><option value="mixed">Afwisselend</option></select></label></div><label>Maximum kledinggewicht (kg)<input id="travelMax" type="number" min="0.5" step="0.5" value="15"></label><button class="btn primary" id="travelGenerate">Bekijk mijn koffer</button><button class="btn primary" type="button" id="showPackedOutfits">✦ Toon outfits uit mijn koffer</button><input type="checkbox" id="v11HolidayTravel" hidden aria-hidden="true"><div id="travelResults" class="v6-results"></div></section>
@@ -409,17 +420,32 @@ function four(arr){return '<div class="v11-photos">'+arr.map(photo).join('')+'</
 function v13Festive(x){return (x.occasions||[]).some(v=>v9Occ(v)==='Party')||x.festive===true||x.feestelijk===true||String(x.style||'').toLowerCase()==='feestelijk'}
 function v13PartyValid(look){return look.some(x=>v13Festive(x)&&['top','bottom','dress'].includes(group(x)))}
 function v13PartyAllOut(available,season){const festive=available.filter(x=>v13Festive(x)&&eligible(x,season));let best=null;for(let n=0;n<70;n++){const look=makeNew(festive,season,'Party',n*17+3,'chic');if(look&&v13PartyValid(look)){best=look;break}}return best}
-const V16_ROTATION='mijn-kledingkast-live-v16-favorite-rotation';
-function v16FavRotation(favs,count){
- let history=[];try{history=JSON.parse(localStorage.getItem(V16_ROTATION)||'[]')}catch{}
- const ids=favs.map(f=>String(f.f.id));history=history.filter(id=>ids.includes(id));
- let remaining=favs.filter(f=>!history.includes(String(f.f.id)));
- if(!remaining.length){history=[];remaining=[...favs]}
- const shuffled=[...remaining].sort(()=>Math.random()-.5);
- const selected=shuffled.slice(0,count);
- if(selected.length<count){const rest=favs.filter(f=>!selected.includes(f)).sort(()=>Math.random()-.5);selected.push(...rest.slice(0,count-selected.length))}
- history.push(...selected.map(f=>String(f.f.id))); // bewaar alleen daadwerkelijk getoonde favorieten
- localStorage.setItem(V16_ROTATION,JSON.stringify([...new Set(history)]));return selected;
+// 16ZL: separate, persistent rotations for normal and holiday favorites.
+// A favorite is not repeated until all eligible favorites have been offered.
+function v23ChooseFavorites(favs,count,mode){
+ const key='mijn-kledingkast-live-v23-rotation-'+mode;
+ const unique=[],signatures=new Set();
+ for(const o of favs){
+  const sig=signature(o.look||[]);
+  if(!sig||signatures.has(sig))continue;
+  signatures.add(sig);unique.push(o);
+ }
+ const allIds=new Set(unique.map(o=>String(o.f.id)));
+ let history=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))history=saved.map(String).filter(id=>allIds.has(id))}catch{}
+ const picked=[],pickedIds=new Set();
+ while(picked.length<Math.min(count,unique.length)){
+  let pending=unique.filter(o=>!history.includes(String(o.f.id))&&!pickedIds.has(String(o.f.id)));
+  if(!pending.length){
+   // Only after every available favorite has appeared do we start another round.
+   history=[];
+   pending=unique.filter(o=>!pickedIds.has(String(o.f.id)));
+  }
+  if(!pending.length)break;
+  const next=pending[Math.floor(Math.random()*pending.length)];
+  const id=String(next.f.id);picked.push(next);pickedIds.add(id);history.push(id);
+ }
+ try{localStorage.setItem(key,JSON.stringify(history))}catch{}
+ return picked;
 }
 function v16SeasonMatch(look,season){return !season||look.filter(x=>['dress','top','bottom'].includes(group(x))).every(x=>eligible(x,season))}
 // Meteorological seasons and explicit seasonal garment quotas.
@@ -466,13 +492,8 @@ function v20HolidayGenerate(){
   const look=allIds.filter(id=>packedIds.has(id)).map(id=>available.find(x=>String(x.id)===id)).filter(Boolean);
   return {f,look,valid:principal.length>0&&principal.every(id=>packedIds.has(id))&&v16ValidLook(look,'',false)};
  }).filter(o=>o.valid);
- const chosenFavs=[];
- for(const f of shuffle(holidayFavorites)){
-  if(chosenFavs.length>=2)break;
-  if(!chosenFavs.some(other=>coreKey(other.look)===coreKey(f.look)))chosenFavs.push(f);
- }
- for(const f of shuffle(holidayFavorites))if(chosenFavs.length<2&&!chosenFavs.includes(f))chosenFavs.push(f);
- for(const f of chosenFavs)add(f.look,'♡ Favoriet',String(f.f.id));
+ const chosenFavs=v23ChooseFavorites(holidayFavorites,4,'holiday');
+ for(const o of chosenFavs)add(o.look,'♡ Favoriet',String(o.f.id));
  // Build a range of main outfits. Distinct main outfits have priority over swapping bags/shoes.
  const cores=shuffle(coreSets).filter(core=>v16ValidLook(core,'',false));
  const extensions=shuffle([...byKind('layer'),...byKind('shoe'),...byKind('accessory')]);
@@ -489,29 +510,26 @@ function v20HolidayGenerate(){
   }
   return look;
  }
- // Pass one: unused principal combinations. Pass two: reuse a core only if necessary.
- for(let pass=0;pass<2&&results.length<6;pass++){
-  const options=shuffle(cores).sort((a,b)=>{
-   const ac=usedCore.get(coreKey(a))||0,bc=usedCore.get(coreKey(b))||0;
-   return ac-bc;
-  });
+ // One inspiration outfit, with a different clothing base where possible.
+ const inspirationGoal=Math.min(5,results.length+1);
+ for(let pass=0;pass<2&&results.length<inspirationGoal;pass++){
+  const options=shuffle(cores).sort((a,b)=>(usedCore.get(coreKey(a))||0)-(usedCore.get(coreKey(b))||0));
   for(const core of options){
-   if(results.length>=6)break;
+   if(results.length>=inspirationGoal)break;
    if(pass===0&&usedCore.has(coreKey(core)))continue;
    let proposed=decorate(core);
-   if(!add(proposed,'Vakantie')){
-    // Try other details if an otherwise valid base already appeared.
+   if(!add(proposed,'✨ Inspiratie')){
     for(let i=0;i<Math.min(25,extensions.length*3);i++){
      const extras=shuffle(extensions);proposed=[...core];const kinds=new Set(core.map(group));
      for(const x of extras){if(proposed.length>=4)break;const k=group(x);if(kinds.has(k))continue;
       if(v16ValidLook([...proposed,x],'',false)){proposed.push(x);kinds.add(k)}}
-     if(add(proposed,'Vakantie'))break;
+     if(add(proposed,'✨ Inspiratie'))break;
     }
    }
   }
  }
- generated=results.slice(0,6);
- $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<6?'<p class="v11-empty">Met deze koffer zijn momenteel '+generated.length+' verschillende complete outfits mogelijk. Voeg andere jurken, tops of broeken toe voor meer variatie.</p>':'');
+ generated=results.slice(0,5);
+ $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<5?'<p class="v11-empty">Er zijn nu '+generated.length+' passende voorstellen. Voeg meer favoriete outfits of kleding toe aan de koffer voor vijf verschillende combinaties.</p>':'');
 }
 // 16ZI: per-favorite seasonal selection, independent of garment labels.
 const v22SeasonNames=['lente','zomer','herfst','winter'];
@@ -572,7 +590,7 @@ function v22MakeNew(available,seed){const season=v16Season(),valid=available.fil
 function generate(){
  if(holiday)return v20HolidayGenerate();
  if(!db){$('todayResults').innerHTML='<p class="v13-loading">Even je kledingkast laden…</p>';return}
- const available=pool(),season=holiday?'':v16Season(),target=6,seen=new Set(),results=[];
+ const available=pool(),season=holiday?'':v16Season(),target=5,seen=new Set(),results=[];
  const add=(look,label,strict=true)=>{if(label==='♡ Favoriet'&&!holiday? !v22FavStructurallyValid(look) : !v16ValidLook(look,season,strict))return false;const sig=signature(look);if(seen.has(sig))return false;seen.add(sig);results.push({look,label});return true};
  const candidates=v7Favorites().map(f=>{
   const suitcaseIds=suitcase();
@@ -584,32 +602,23 @@ function generate(){
   return {f,look,requiredPresent};
  }).filter(o=>o.requiredPresent&&(holiday?v16ValidLook(o.look,season,false):v22FavSeasonAllowed(o.f)&&v22FavStructurallyValid(o.look)));
  const seasonal=candidates; // explicit favorite season takes priority over garment season tags
- const favCount=holiday?2:3;
+ const favCount=4;
  const favPool=[...seasonal,...candidates.filter(o=>!seasonal.includes(o))];
- const chosen=v16FavRotation(seasonal.length>=favCount?seasonal:favPool,favCount);
+ const chosen=v23ChooseFavorites(seasonal.length>=favCount?seasonal:favPool,favCount,'home-'+v22CurrentSeason());
  for(const o of chosen){if(add(o.look,'♡ Favoriet',false))results[results.length-1].favId=String(o.f.id)}
- const categories=holiday?['Vakantie','Vakantie','Vakantie','Vakantie']:['Chic de la chic','Voor kantoor','Comfi'];
  const used=()=>new Set(results.flatMap(r=>r.look.map(x=>String(x.id))));
- for(const label of categories){let best=null,bestScore=-1e8;
-  for(let i=0;i<450;i++){
-   let look=v22MakeNew(available,Math.floor(Math.random()*100000)+i*13);
-   if(!look)continue;
-   if(label==='Comfi')look=look.filter(x=>group(x)!=='accessory');
-   if(!v16ValidLook(look,season,false)||seen.has(signature(look)))continue;
-   let score=v22OutfitScore(look,used());if(score<=-1e5)continue;
-   if(v16SeasonMatch(look,season))score+=7;
-   if(label==='Chic de la chic')score+=look.filter(x=>v13Festive(x)).length*3+look.filter(x=>['shoe','accessory'].includes(group(x))).length;
-   if(label==='Voor kantoor')score+=look.filter(x=>(x.occasions||[]).some(v=>/kantoor/i.test(v))).length*3;
-   if(label==='Comfi')score+=look.filter(x=>fitOf(x)==='Comfort').length*2;
-   if(score>bestScore){best=look;bestScore=score}
-  }
-  if(best)add(best,label,false);
+ // One individually styled inspiration; never a duplicate of a favorite.
+ let best=null,bestScore=-1e8;
+ for(let i=0;i<600;i++){
+  const look=v22MakeNew(available,Math.floor(Math.random()*100000)+i*13);
+  if(!look||!v16ValidLook(look,season,false)||seen.has(signature(look)))continue;
+  let score=v22OutfitScore(look,used());if(score<=-1e5)continue;
+  if(v16SeasonMatch(look,season))score+=7;
+  if(score>bestScore){best=look;bestScore=score}
  }
- for(let tries=0;tries<500&&results.length<target;tries++){
-  const look=v22MakeNew(available,Math.floor(Math.random()*100000));if(v22OutfitScore(look,used())>15)add(look,'Verrassend',false)
- }
+ if(best)add(best,'✨ Inspiratie',false);
  generated=results.slice(0,target);
- $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<target?'<p class="v11-empty">Er zijn momenteel '+generated.length+' complete combinaties mogelijk.</p>':'');
+ $('todayResults').innerHTML=generated.map((r,i)=>'<button type="button" class="v11-outfit" data-v11pick="'+i+'"><span class="v11-title">'+esc(r.label)+'</span>'+v16ProposalPhotos(r)+'<span class="v11-pieces">'+r.look.map(x=>esc(x.name)).join(' · ')+'</span></button>').join('')+(generated.length<target?'<p class="v11-empty">Er zijn momenteel '+generated.length+' passende voorstellen mogelijk.</p>':'');
 }
 $('todayGenerate').textContent='↻ Alternatieven';$('todayGenerate').onclick=generate;
 $('todayOcc').onchange=generate;$('todaySeason').onchange=generate;$('todayTemp').onchange=generate;
@@ -1294,5 +1303,5 @@ document.getElementById('agendaEntries').addEventListener('click',event=>{
  if(state.lastWorn[id]===entry.date){const dates=remaining.filter(a=>(a.ids||[]).some(v=>String(v)===String(id))).map(a=>a.date).sort();if(dates.length)state.lastWorn[id]=dates.at(-1);else delete state.lastWorn[id]}}
  v7Write(state);v6ShowAgenda();v7RenderUnworn();
 },true);
-</script><!-- Mijn Kledingkast: 16ZK, 2026-12-12 -->
+</script><!-- Mijn Kledingkast: 16ZL, 2026-12-24 -->
 </body></html>
